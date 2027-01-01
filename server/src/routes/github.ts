@@ -4,6 +4,7 @@ import { syncGitHub } from '../sync/syncGitHub';
 import { getGitHubHeaders, GITHUB_USERNAME } from '../utils/githubRequest';
 import { send404 } from '../utils/responseHelpers';
 import { asyncHandler } from '../utils/asyncHandler';
+import { requireAdmin } from '../middleware/requireAdmin';
 
 const router = Router();
 
@@ -100,7 +101,7 @@ router.get('/events', (_req: Request, res: Response): void => {
 });
 
 // ---------- POST /api/github/sync  (manual trigger) ----------
-router.post('/sync', asyncHandler(async (_req: Request, res: Response): Promise<void> => {
+router.post('/sync', requireAdmin, asyncHandler(async (_req: Request, res: Response): Promise<void> => {
     await syncGitHub();
     res.json({ success: true, message: 'GitHub data synced successfully' });
 }));

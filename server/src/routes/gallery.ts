@@ -1,11 +1,13 @@
 import { Router, type Request, type Response, type RequestHandler } from 'express';
 import { dataStore } from '../services/fileManager';
 import { asyncHandler } from '../utils/asyncHandler';
+import { requireAdmin } from '../middleware/requireAdmin';
 
 export default function createGalleryRoutes(uploadSingle: RequestHandler): Router {
     const router = Router();
 
-    router.post('/upload', uploadSingle, asyncHandler(async (req: Request, res: Response): Promise<void> => {
+    // Auth runs before multer, so a rejected request never reaches the disk.
+    router.post('/upload', requireAdmin, uploadSingle, asyncHandler(async (req: Request, res: Response): Promise<void> => {
         if (!req.file) {
             res.status(400).json({ success: false, message: 'No file uploaded' });
             return;

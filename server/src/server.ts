@@ -46,17 +46,34 @@ if (!fs.existsSync(uploadDir)) {
     fs.mkdirSync(uploadDir, { recursive: true });
 }
 
+// Raster formats only: an SVG can carry script and is served from this origin.
+const IMAGE_EXTENSIONS: Record<string, string> = {
+    'image/jpeg': '.jpg',
+    'image/png': '.png',
+    'image/webp': '.webp',
+    'image/gif': '.gif',
+};
+const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
+
 const storage = multer.diskStorage({
     destination(_req, _file, cb) {
         cb(null, uploadDir);
     },
     filename(_req, file, cb) {
         const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
-        cb(null, uniqueSuffix + path.extname(file.originalname));
+        // Extension from the checked type, not from the client's filename.
+        cb(null, uniqueSuffix + IMAGE_EXTENSIONS[file.mimetype]);
     },
 });
 
-const upload = multer({ storage });
+const upload = multer({
+    storage,
+    limits: { fileSize: MAX_UPLOAD_BYTES, files: 1 },
+    fileFilter(_req, file, cb) {
+        if (file.mimetype in IMAGE_EXTENSIONS) cb(null, true);
+        else cb(Object.assign(new Error('Only JPEG, PNG, WebP or GIF images'), { status: 415 }));
+    },
+});
 
 // ----------------------------
 // Routes
@@ -122,12 +139,13 @@ interface ErrorWithStatus extends Error {
 }
 
 app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
-    const status = (err as ErrorWithStatus).status ?? 500;
+    // MulterError is a client mistake (file too large) but carries no status.
+    const status = (err as ErrorWithStatus).status ?? (err instanceof multer.MulterError ? 400 : 500);
     const message = err instanceof Error ? err.message : 'Internal server error';
     console.error('Server Error:', message);
     res.status(status).json({
         success: false,
-        message: 'Internal server error',
+        message: status < 500 ? message : 'Internal server error',
         ...(process.env.NODE_ENV === 'development' && { error: message }),
     });
 });
