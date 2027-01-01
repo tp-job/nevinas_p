@@ -1,5 +1,11 @@
-import { useId, type FC } from "react";
+import { useEffect, useId, useState, type FC } from "react";
 import "@/styles/components/loading.css";
+
+/**
+ * How long a load may run before we say why. Long enough that a warm API never
+ * shows it, short enough to arrive before the visitor assumes the page is stuck.
+ */
+const SLOW_LOAD_MS = 5000;
 
 /**
  * Loading — inline spinner for a page region.
@@ -21,6 +27,12 @@ const Loading: FC<{ label?: string }> = ({ label = "Loading" }) => {
   const outerId = `spin-outer-${uid}`;
   const innerId = `spin-inner-${uid}`;
 
+  const [isSlow, setIsSlow] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setIsSlow(true), SLOW_LOAD_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <div
       role="status"
@@ -30,7 +42,7 @@ const Loading: FC<{ label?: string }> = ({ label = "Loading" }) => {
       // way (WCAG 1.4.11 — this is a meaningful non-text graphic). `--color-cool`
       // was the first choice for light `--spin-b` and measured 2.89:1 on
       // #F0F1F8; `--color-cool-deep` takes it to 5.03:1.
-      className="flex justify-center items-center min-h-[350px]
+      className="flex flex-col gap-6 justify-center items-center min-h-[350px]
                  [--spin-a:var(--color-haze)] [--spin-b:var(--color-cool-deep)]
                  [--spin-c:var(--color-haze-deep)] [--spin-d:var(--color-sub-ev1)]
                  dark:[--spin-a:var(--color-periwinkle)] dark:[--spin-b:var(--color-sub-cool)]
@@ -82,6 +94,11 @@ const Loading: FC<{ label?: string }> = ({ label = "Loading" }) => {
           />
         </svg>
       </div>
+      {isSlow && (
+        <p className="max-w-sm px-6 text-center text-sm text-text-secondary">
+          Waking up the server. The first visit can take up to 30 seconds.
+        </p>
+      )}
     </div>
   );
 };

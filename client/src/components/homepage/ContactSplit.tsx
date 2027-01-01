@@ -22,6 +22,9 @@ const ALTERNATIVES: AltAction[] = [
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 type FormStatus = 'idle' | 'sending' | 'success' | 'error';
+/** The fields a message cannot be sent without. Deadline is optional. */
+type RequiredField = 'name' | 'email' | 'message';
+type FieldErrors = Partial<Record<RequiredField, string>>;
 
 // ─── Constants ───────────────────────────────────────────────────────────────
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
@@ -54,6 +57,37 @@ const isValidEmail = (v: string): boolean =>
 const sanitize = (v: string, max: number): string =>
     v.trim().slice(0, max);
 
+/** One message per invalid required field; an empty object means "send it". */
+const validateFields = (values: Record<RequiredField, string>): FieldErrors => {
+    const errors: FieldErrors = {};
+    if (!values.name) errors.name = 'Please enter your name.';
+    if (!values.email) errors.email = 'Please enter your email address.';
+    else if (!isValidEmail(values.email)) errors.email = 'Please enter a valid email address.';
+    if (!values.message) errors.message = 'Please describe your project.';
+    return errors;
+};
+
+/**
+ * Inline message under a field, referenced by its aria-describedby.
+ * Only the mark is red: the error red on the light page is under 4.5:1, enough
+ * for a graphic but not for 12px text.
+ */
+const FieldError: React.FC<{ id: string; message?: string }> = ({ id, message }) =>
+    message ? (
+        <p id={id} className="mt-1 flex items-center gap-1.5 text-xs text-text-primary">
+            <svg
+                width="10" height="10" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" strokeWidth="3" strokeLinecap="round"
+                className="shrink-0 text-global-red"
+                aria-hidden="true"
+            >
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+            {message}
+        </p>
+    ) : null;
+
 const submitBtnClass = (status: FormStatus) =>
     status === 'success'
         ? 'bg-success text-white'
@@ -65,6 +99,7 @@ const submitBtnClass = (status: FormStatus) =>
 const ContactSplit: React.FC = () => {
     const [status, setStatus] = useState<FormStatus>('idle');
     const [errorMessage, setErrorMessage] = useState('');
+    const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
     // Which alternative was just copied (by name) — drives the "COPIED ✓" label
     const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
@@ -130,6 +165,19 @@ const ContactSplit: React.FC = () => {
         }, delay);
     }, []);
 
+    /** Drop a field's error as soon as the user starts correcting it. */
+    const clearFieldError = (field: RequiredField) =>
+        setFieldErrors((prev) => (prev[field] ? { ...prev, [field]: undefined } : prev));
+
+    /** Props that tie a required field to its error message. */
+    const requiredFieldProps = (field: RequiredField) => ({
+        id: `contact-${field}`,
+        required: true,
+        'aria-invalid': fieldErrors[field] ? true : undefined,
+        'aria-describedby': fieldErrors[field] ? `contact-${field}-error` : undefined,
+        onChange: () => clearFieldError(field),
+    });
+
     const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
 
@@ -151,11 +199,14 @@ const ContactSplit: React.FC = () => {
         const rawMessage = sanitize(form.elements.namedItem('message') instanceof HTMLTextAreaElement ? (form.elements.namedItem('message') as HTMLTextAreaElement).value : '', LIMITS.message);
         const rawDeadline = sanitize(form.elements.namedItem('deadline') instanceof HTMLInputElement ? (form.elements.namedItem('deadline') as HTMLInputElement).value : '', LIMITS.deadline);
 
-        // Extra email validation beyond browser's built-in check
-        if (!isValidEmail(rawEmail)) {
-            setErrorMessage('Please enter a valid email address.');
-            setStatus('error');
-            scheduleReset(4_000);
+        // The form is noValidate, so nothing else stops an empty message going
+        // out. These errors stay until corrected — no scheduleReset — because a
+        // message that vanishes after 4 s leaves the user guessing what failed.
+        const errors = validateFields({ name: rawName, email: rawEmail, message: rawMessage });
+        setFieldErrors(errors);
+        const firstInvalid = (['name', 'email', 'message'] as const).find((f) => errors[f]);
+        if (firstInvalid) {
+            form.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)?.focus();
             return;
         }
 
@@ -257,68 +308,78 @@ const ContactSplit: React.FC = () => {
 
                     {/* Name */}
                     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-6 border-b border-midnight/10 dark:border-periwinkle/10 pb-2 relative group transition-colors duration-250 focus-within:border-periwinkle-mid dark:focus-within:border-periwinkle">
-                        <div className="font-[var(--fm)] text-xs tracking-widest uppercase text-haze dark:text-cool w-24 shrink-0 mt-2 sm:mt-0 group-focus-within:text-haze-deep dark:group-focus-within:text-periwinkle" style={{ transition: 'color 0.2s' }}>
+                        <label htmlFor="contact-name" className="font-[var(--fm)] text-xs tracking-widest uppercase text-haze dark:text-cool w-24 shrink-0 mt-2 sm:mt-0 group-focus-within:text-haze-deep dark:group-focus-within:text-periwinkle" style={{ transition: 'color 0.2s' }}>
                             Name
+                        </label>
+                        <div className="w-full">
+                            <input
+                                type="text"
+                                name="name"
+                                {...requiredFieldProps('name')}
+                                disabled={isLocked}
+                                maxLength={LIMITS.name}         // S1
+                                autoComplete="name"
+                                placeholder="Your autograph, please"
+                                className="bg-transparent border-none outline-none text-xl sm:text-2xl font-light w-full placeholder:text-cool-deep dark:placeholder:text-cool disabled:opacity-40 disabled:cursor-not-allowed transition-opacity"
+                            />
+                            <FieldError id="contact-name-error" message={fieldErrors.name} />
                         </div>
-                        <input
-                            type="text"
-                            name="name"
-                            required
-                            disabled={isLocked}
-                            maxLength={LIMITS.name}         // S1
-                            autoComplete="name"
-                            placeholder="Your autograph, please"
-                            className="bg-transparent border-none outline-none text-xl sm:text-2xl font-light w-full placeholder:text-cool-deep dark:placeholder:text-cool disabled:opacity-40 disabled:cursor-not-allowed transition-opacity"
-                        />
                     </div>
 
                     {/* Email */}
                     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-6 border-b border-midnight/10 dark:border-periwinkle/10 pb-2 relative group transition-colors duration-250 focus-within:border-periwinkle-mid dark:focus-within:border-periwinkle">
-                        <div className="font-[var(--fm)] text-xs tracking-widest uppercase text-haze dark:text-cool w-24 shrink-0 mt-2 sm:mt-0 group-focus-within:text-haze-deep dark:group-focus-within:text-periwinkle" style={{ transition: 'color 0.2s' }}>
+                        <label htmlFor="contact-email" className="font-[var(--fm)] text-xs tracking-widest uppercase text-haze dark:text-cool w-24 shrink-0 mt-2 sm:mt-0 group-focus-within:text-haze-deep dark:group-focus-within:text-periwinkle" style={{ transition: 'color 0.2s' }}>
                             Email
-                        </div>
-                        <div className="flex items-center w-full">
-                            <span className="text-xl sm:text-2xl font-light text-haze dark:text-cool mr-1">@</span>
-                            <input
-                                type="email"
-                                name="email"
-                                required
-                                disabled={isLocked}
-                                maxLength={LIMITS.email}      // S1
-                                autoComplete="email"
-                                placeholder="your@email.com"
-                                className="bg-transparent border-none outline-none text-xl sm:text-2xl font-light w-full placeholder:text-cool-deep dark:placeholder:text-cool disabled:opacity-40 disabled:cursor-not-allowed transition-opacity"
-                            />
+                        </label>
+                        <div className="w-full">
+                            <div className="flex items-center w-full">
+                                <span className="text-xl sm:text-2xl font-light text-haze dark:text-cool mr-1">@</span>
+                                <input
+                                    type="email"
+                                    name="email"
+                                    {...requiredFieldProps('email')}
+                                    disabled={isLocked}
+                                    maxLength={LIMITS.email}      // S1
+                                    autoComplete="email"
+                                    placeholder="your@email.com"
+                                    className="bg-transparent border-none outline-none text-xl sm:text-2xl font-light w-full placeholder:text-cool-deep dark:placeholder:text-cool disabled:opacity-40 disabled:cursor-not-allowed transition-opacity"
+                                />
+                            </div>
+                            <FieldError id="contact-email-error" message={fieldErrors.email} />
                         </div>
                     </div>
 
                     {/* Project */}
                     <div className="flex flex-col sm:flex-row items-start gap-2 sm:gap-6 border-b border-midnight/10 dark:border-periwinkle/10 pb-2 relative group transition-colors duration-250 focus-within:border-periwinkle-mid dark:focus-within:border-periwinkle">
-                        <div className="font-[var(--fm)] text-xs tracking-widest uppercase text-haze dark:text-cool w-24 shrink-0 mt-3 group-focus-within:text-haze-deep dark:group-focus-within:text-periwinkle" style={{ transition: 'color 0.2s' }}>
+                        <label htmlFor="contact-message" className="font-[var(--fm)] text-xs tracking-widest uppercase text-haze dark:text-cool w-24 shrink-0 mt-3 group-focus-within:text-haze-deep dark:group-focus-within:text-periwinkle" style={{ transition: 'color 0.2s' }}>
                             Project
+                        </label>
+                        <div className="w-full">
+                            <textarea
+                                name="message"
+                                {...requiredFieldProps('message')}
+                                disabled={isLocked}
+                                maxLength={LIMITS.message}      // S1
+                                placeholder="Your project idea..."
+                                rows={2}
+                                className="bg-transparent border-none outline-none text-xl sm:text-2xl font-light w-full placeholder:text-cool-deep dark:placeholder:text-cool resize-none pt-1 disabled:opacity-40 disabled:cursor-not-allowed transition-opacity"
+                            />
+                            <FieldError id="contact-message-error" message={fieldErrors.message} />
                         </div>
-                        <textarea
-                            name="message"
-                            required
-                            disabled={isLocked}
-                            maxLength={LIMITS.message}      // S1
-                            placeholder="Your project idea..."
-                            rows={2}
-                            className="bg-transparent border-none outline-none text-xl sm:text-2xl font-light w-full placeholder:text-cool-deep dark:placeholder:text-cool resize-none pt-1 disabled:opacity-40 disabled:cursor-not-allowed transition-opacity"
-                        />
                     </div>
 
                     {/* Deadline */}
                     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-6 border-b border-midnight/10 dark:border-periwinkle/10 pb-2 relative group transition-colors duration-250 focus-within:border-periwinkle-mid dark:focus-within:border-periwinkle">
-                        <div className="font-[var(--fm)] text-xs tracking-widest uppercase text-haze dark:text-cool w-24 shrink-0 mt-2 sm:mt-0 group-focus-within:text-haze-deep dark:group-focus-within:text-periwinkle" style={{ transition: 'color 0.2s' }}>
+                        <label htmlFor="contact-deadline" className="font-[var(--fm)] text-xs tracking-widest uppercase text-haze dark:text-cool w-24 shrink-0 mt-2 sm:mt-0 group-focus-within:text-haze-deep dark:group-focus-within:text-periwinkle" style={{ transition: 'color 0.2s' }}>
                             Deadline
-                        </div>
+                        </label>
                         <input
                             type="text"
+                            id="contact-deadline"
                             name="deadline"
                             disabled={isLocked}
                             maxLength={LIMITS.deadline}     // S1
-                            placeholder="Your deadline"
+                            placeholder="Your deadline (optional)"
                             className="bg-transparent border-none outline-none text-xl sm:text-2xl font-light w-full placeholder:text-cool-deep dark:placeholder:text-cool disabled:opacity-40 disabled:cursor-not-allowed transition-opacity"
                         />
                     </div>
@@ -342,7 +403,7 @@ const ContactSplit: React.FC = () => {
                                         transition={{ duration: 0.25 }}
                                     >
                                         Following fields need to be filled in:<br />
-                                        <span className="text-haze dark:text-cool">Name, Email, Project idea, Deadline.</span>
+                                        <span className="text-haze dark:text-cool">Name, Email, Project idea.</span>
                                     </motion.div>
                                 )}
 
@@ -459,7 +520,9 @@ const ContactSplit: React.FC = () => {
             </div>
 
             {/* RIGHT: Alternatives + Ambient */}
-            <div className="w-full md:w-1/2 bg-charcoal/20 p-8 sm:p-12 lg:p-20 relative overflow-hidden flex flex-col justify-center">
+            {/* This panel is mid-grey in light mode, where the standard focus ring
+                falls to about 2.6:1, so it uses the darker haze there. */}
+            <div className="w-full md:w-1/2 bg-charcoal/20 [--color-border-focus:var(--color-haze)] dark:[--color-border-focus:var(--color-focus-ring)] p-8 sm:p-12 lg:p-20 relative overflow-hidden flex flex-col justify-center">
                 {/* Ambient Nebula */}
                 <div
                     className="absolute inset-0 pointer-events-none opacity-40 mix-blend-screen bg-[radial-gradient(ellipse_70%_60%_at_80%_20%,theme(--color-matte-azure/.22),transparent_65%),radial-gradient(ellipse_50%_70%_at_20%_80%,theme(--color-velvet-orchid/.15),transparent_60%),radial-gradient(ellipse_40%_40%_at_60%_60%,theme(--color-velvet-flamingo/.08),transparent_55%)]"

@@ -33,7 +33,7 @@ const SkillShowcase: FC<{ config: Config }> = ({ config }) => {
   // One shared fetch for the whole /work section — see context/RepoContext.
   // This used to be four independent useFetch calls (one per showcase route)
   // for the same payload.
-  const { repos, loading, error } = useRepos();
+  const { repos, loading, error, refetch } = useRepos();
 
   const projects = useMemo(
     () => filterReposByKeywords(repos, config.keywords, config.languages ?? []),
@@ -51,6 +51,7 @@ const SkillShowcase: FC<{ config: Config }> = ({ config }) => {
       <AsyncBoundary
         loading={loading}
         error={error}
+        onRetry={refetch}
         isEmpty={projects.length === 0}
         emptyState={
           <EmptyState

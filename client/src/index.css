@@ -58,7 +58,10 @@
   --color-dark-text-primary:     #FFFFFF;
 
   /* ── Focus & Selection (DS §16 / §18) ── */
-  --color-focus-ring:            rgba(200, 205, 235, 0.70);
+  /* Haze Light clears 3:1 on both the pale page and the dark pills that sit on
+     it. Periwinkle measured 1.26:1 on #F0F1F8; .dark below keeps it, where it
+     does work. */
+  --color-focus-ring:            #6B739A;
   --color-selection-bg:          #C8CDEB;
   --color-selection-text:        #1E233C;
   --color-selection-bg-dark:     #465078;
@@ -293,6 +296,9 @@
 }
 
 .dark {
+  /* ── Focus (DS §16) ── */
+  --color-focus-ring: rgba(200, 205, 235, 0.70);
+
   /* ── Legacy accent channel (see @theme "global-*" aliases) ── */
   --accent-ui:     var(--color-periwinkle);
   --accent-purple: var(--color-sub-cool);
