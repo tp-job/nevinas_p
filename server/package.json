@@ -11,7 +11,8 @@
     "sync:github": "ts-node-dev --transpile-only src/sync/syncGitHub.ts",
     "sync:gallery": "ts-node-dev --transpile-only src/sync/syncGallery.ts",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "node --test test/api.test.mjs"
   },
   "keywords": [],
   "author": "",
