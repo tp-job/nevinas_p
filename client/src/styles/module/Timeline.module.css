@@ -13,7 +13,7 @@
 
 /* ── 1. Root section ──────────────────────────────────────────── */
 .tl-root {
-  font-family: var(--font-inter, "Inter", system-ui, sans-serif);
+  font-family: var(--font-inter, "Inter Variable", system-ui, sans-serif);
 }
 
 /* ── 2. Outer wrapper ─────────────────────────────────────────── */

@@ -18,7 +18,7 @@
 
 /* ── SLIDE CONTAINER ─────────────────────────────────────────── */
 .slide {
-  --font-mono: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Inter Variable', system-ui, sans-serif;
   /* Used by IconHalfCircle SVG punch-through dot */
   --tl-slide-bg: var(--color-light-bg, #F0F1F8);
   /* Slide-scoped foreground — bound to slide bg, not global semantic tokens */

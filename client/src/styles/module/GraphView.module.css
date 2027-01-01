@@ -44,7 +44,7 @@
   border-radius: 28px;
   color: var(--gv-text);
   padding: 28px 24px;
-  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-family: "Inter Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
   background: var(--gv-bg-0);
   border: 1px solid var(--gv-border);
   overflow: hidden;
@@ -235,7 +235,7 @@
   width: 220px;
   padding: 14px;
   border-radius: 16px;
-  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-family: "Inter Variable", "Segoe UI", system-ui, sans-serif;
   background: var(--gv-card);
   border: 1px solid var(--gv-border-strong);
   box-shadow:

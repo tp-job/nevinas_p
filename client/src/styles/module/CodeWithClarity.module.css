@@ -7,7 +7,7 @@
 
 /* ── SLIDE CONTAINER */
 .codeWithClarity {
-  --font-mono: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Inter Variable', system-ui, sans-serif;
   /* Slide-scoped foreground — bound to slide bg */
   --slide-fg: var(--color-light-text);
   --slide-fg-2: var(--color-light-text-secondary);

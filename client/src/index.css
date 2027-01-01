@@ -133,7 +133,12 @@
      with "@theme blocks must only contain custom properties". */
 
   /* ── Fonts ── */
-  --font-inter: "Inter", system-ui, sans-serif;
+  /* "Inter Variable" is the family name @fontsource-variable/inter registers;
+     plain "Inter" matches nothing and falls through to the system font.
+     --font-sans is what Tailwind's preflight puts on <html>, so it has to be
+     set here: a rule in _typography.css sits in a sublayer and loses to it. */
+  --font-inter: "Inter Variable", system-ui, sans-serif;
+  --font-sans:  "Inter Variable", system-ui, sans-serif;
   --font-zen:   "Zen Kaku Gothic New", sans-serif;
   --font-playpen: "Playpen Sans", system-ui, sans-serif;
 
