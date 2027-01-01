@@ -13,6 +13,11 @@ import nevinasFullBody from "@/assets/image/profile/nevinas-full-body.png?qualit
 import feixiao from "@/assets/image/profile/feixiao.png?quality=78&w=600&format=webp";
 import castorice from "@/assets/image/profile/castorice.png?quality=78&w=600&format=webp";
 import changli from "@/assets/image/profile/changli.png?quality=78&w=600&format=webp";
+// The hero's avatar buttons are at most 96 CSS px, so they get their own small
+// files. Nevinas has none: that button shares the main avatar's URL, which a
+// default visit has already downloaded.
+import feixiaoThumb from "@/assets/image/profile/feixiao.png?quality=78&w=224&format=webp";
+import changliThumb from "@/assets/image/profile/changli.png?quality=78&w=224&format=webp";
 
 // image icon
 import logo from "@/assets/image/icon/logo.jpg?quality=80&w=200&format=webp";
@@ -52,8 +57,10 @@ export const Assets = {
   nevinasPng,
   nevinasFullBody,
   feixiao,
+  feixiaoThumb,
   castorice,
   changli,
+  changliThumb,
   logo,
   work1,
   work2,

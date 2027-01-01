@@ -36,7 +36,7 @@
  * [F9] Semantic article / role="list"
  */
 
-import React, { useRef, useCallback } from 'react';
+import React, { Suspense, lazy, useRef, useCallback } from 'react';
 import type { MotionValue, Variants } from 'framer-motion';
 import {
   motion,
@@ -46,7 +46,25 @@ import {
   useReducedMotion,
 } from 'framer-motion';
 import styles from '@/styles/module/TimelineScattered.module.css';
-import SpiralRingStage from './three/SpiralRingStage';
+import stageStyles from '@/styles/module/SpiralRingStage.module.css';
+
+/* Stands in for the stage while its chunk loads, and for good if it never does. */
+const StageFallback = () => (
+  <div className={`${stageStyles.stage} ${stageStyles.fallback}`} aria-hidden="true" />
+);
+
+/*
+ * Lazy because SpiralRingStage imports three.js (~140 kB gzip) at module level.
+ * A static import here put all of it on the homepage's critical path, for a
+ * slide most visitors have not reached. HomePage mounts a slide only when its
+ * neighbour is active, so the request goes out one slide ahead.
+ *
+ * The catch matters: a failed chunk request would otherwise throw into the
+ * router's ErrorBoundary and replace the whole site over a decoration.
+ */
+const SpiralRingStage = lazy(() =>
+  import('./three/SpiralRingStage').catch(() => ({ default: StageFallback })),
+);
 
 /* ─────────────────────────────────────────────────
    SPRING CONFIG
@@ -296,7 +314,9 @@ const TimelineScattered: React.FC = () => {
        *  reduced-quality renderer path. The stage handles that split itself.
        *
        ──────────────────────────────────────────────────────────────────── */}
-      <SpiralRingStage pointerX={springX} pointerY={springY} renderOnLowTier />
+      <Suspense fallback={<StageFallback />}>
+        <SpiralRingStage pointerX={springX} pointerY={springY} renderOnLowTier />
+      </Suspense>
 
       {/* ─── Feature Blocks ─────────────────────────────────────────────────
        *
