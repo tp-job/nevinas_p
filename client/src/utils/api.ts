@@ -223,10 +223,13 @@ export function escalateToErrorPage(status: number): void {
 /**
  * Default per-request timeout. A hung request otherwise spins forever.
  *
- * Sized for endpoints served straight from the JSON store, which answer in
- * milliseconds. Endpoints that proxy to GitHub need UPSTREAM_TIMEOUT_MS.
+ * Sized for the host's cold start, not for the endpoints: they answer in
+ * milliseconds once awake, but the API runs on a free tier that sleeps when
+ * idle and was measured taking 22.7 s to answer its first request. The previous
+ * 8 s aborted that request every time, so the first visitor after a quiet spell
+ * got an error page. Loading explains the wait while it lasts.
  */
-const DEFAULT_TIMEOUT_MS = 8000;
+export const DEFAULT_TIMEOUT_MS = 35000;
 
 /**
  * Timeout for endpoints that proxy to api.github.com on the request path.
@@ -235,8 +238,11 @@ const DEFAULT_TIMEOUT_MS = 8000;
  * GitHub API, which the 8 s default clipped — aborting requests that were
  * about to succeed and reporting a timeout to the user. These calls are worth
  * waiting for because nothing else on the page substitutes for them.
+ *
+ * Budgeted on top of the cold start above: a README opened in a tab left idle
+ * pays for both.
  */
-export const UPSTREAM_TIMEOUT_MS = 20000;
+export const UPSTREAM_TIMEOUT_MS = 45000;
 
 export interface ApiRequestOptions {
   /** Caller's abort signal; combined with the internal timeout. */

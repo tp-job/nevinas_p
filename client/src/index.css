@@ -58,7 +58,10 @@
   --color-dark-text-primary:     #FFFFFF;
 
   /* ── Focus & Selection (DS §16 / §18) ── */
-  --color-focus-ring:            rgba(200, 205, 235, 0.70);
+  /* Haze Light clears 3:1 on both the pale page and the dark pills that sit on
+     it. Periwinkle measured 1.26:1 on #F0F1F8; .dark below keeps it, where it
+     does work. */
+  --color-focus-ring:            #6B739A;
   --color-selection-bg:          #C8CDEB;
   --color-selection-text:        #1E233C;
   --color-selection-bg-dark:     #465078;
@@ -133,7 +136,12 @@
      with "@theme blocks must only contain custom properties". */
 
   /* ── Fonts ── */
-  --font-inter: "Inter", system-ui, sans-serif;
+  /* "Inter Variable" is the family name @fontsource-variable/inter registers;
+     plain "Inter" matches nothing and falls through to the system font.
+     --font-sans is what Tailwind's preflight puts on <html>, so it has to be
+     set here: a rule in _typography.css sits in a sublayer and loses to it. */
+  --font-inter: "Inter Variable", system-ui, sans-serif;
+  --font-sans:  "Inter Variable", system-ui, sans-serif;
   --font-zen:   "Zen Kaku Gothic New", sans-serif;
   --font-playpen: "Playpen Sans", system-ui, sans-serif;
 
@@ -288,6 +296,9 @@
 }
 
 .dark {
+  /* ── Focus (DS §16) ── */
+  --color-focus-ring: rgba(200, 205, 235, 0.70);
+
   /* ── Legacy accent channel (see @theme "global-*" aliases) ── */
   --accent-ui:     var(--color-periwinkle);
   --accent-purple: var(--color-sub-cool);

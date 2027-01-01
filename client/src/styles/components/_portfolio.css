@@ -1,9 +1,9 @@
 @layer components {
   /* TOKENS */
   :root {
-    --fd: "Inter", system-ui, sans-serif;
+    --fd: "Inter Variable", system-ui, sans-serif;
     --fj: "Noto Serif JP", serif;
-    --fm: "Inter", system-ui, sans-serif;
+    --fm: "Inter Variable", system-ui, sans-serif;
   }
 
   /* AGENCY SLIDE */

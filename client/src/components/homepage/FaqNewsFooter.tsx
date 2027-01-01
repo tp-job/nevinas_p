@@ -69,7 +69,7 @@ const FaqNewsFooter: React.FC = () => {
               role="button"
               tabIndex={0}
               aria-expanded={isOpen}
-              className={`border-t border-midnight/10 dark:border-periwinkle/10 overflow-hidden transition-colors duration-200 cursor-pointer ${isOpen ? 'bg-light-surface dark:bg-dark-surface' : 'hover:bg-light-surface-2 dark:hover:bg-dark-surface-2'} focus-visible:outline-2 focus-visible:outline-[rgba(200,205,235,0.70)] focus-visible:outline-offset-[-2px]`}
+              className={`border-t border-midnight/10 dark:border-periwinkle/10 overflow-hidden transition-colors duration-200 cursor-pointer ${isOpen ? 'bg-light-surface dark:bg-dark-surface' : 'hover:bg-light-surface-2 dark:hover:bg-dark-surface-2'} focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-[-2px]`}
               onClick={() => setOpenIdx(isOpen ? null : idx)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {

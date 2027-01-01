@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback, useMemo } from "react";
-import type { FC, MouseEvent } from "react";
+import type { CSSProperties, FC, MouseEvent } from "react";
 import { motion } from "framer-motion";
 import AsyncBoundary from "@/components/common/AsyncBoundary";
 import { galleryApi } from "@/utils/api";
@@ -26,6 +26,7 @@ const Gallery: FC = () => {
     data,
     loading: isLoading,
     error,
+    refetch,
   } = useFetch(galleryApi.getAll, [], {
     // Inline <ErrorView> already covers this failure.
     errorMessage: "Failed to fetch gallery data",
@@ -245,6 +246,7 @@ const Gallery: FC = () => {
       <AsyncBoundary
         loading={isLoading}
         error={error}
+        onRetry={refetch}
         isEmpty={filteredGallery.length === 0}
         emptyState={
           <div className="text-center py-12">
@@ -288,6 +290,8 @@ const Gallery: FC = () => {
             className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
             role="dialog"
             aria-modal="true"
+            // Always a dark scrim, so keep the light focus ring in both themes.
+            style={{ "--color-border-focus": "var(--color-periwinkle)" } as CSSProperties}
           >
             <button
               onClick={closeLightbox}

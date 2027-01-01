@@ -296,7 +296,7 @@ const GlassSurface: React.FC<GlassSurfaceProps> = ({
     `relative ${hasOverflowVisible ? 'overflow-visible' : 'overflow-hidden'} transition-opacity duration-[260ms] ease-out`;
 
   const focusVisibleClasses =
-    'focus-visible:outline-2 focus-visible:outline-[rgba(200,205,235,0.70)] focus-visible:outline-offset-[3px]';
+    'focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-[3px]';
 
   return (
     <div

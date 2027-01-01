@@ -20,9 +20,11 @@
 
 interface ErrorDisplayProps {
   error: string | null;
+  /** Re-run the failed request. Without it the only way out is a page reload. */
+  onRetry?: () => void;
 }
 
-const ErrorDisplay = ({ error }: ErrorDisplayProps) => {
+const ErrorDisplay = ({ error, onRetry }: ErrorDisplayProps) => {
   if (!error) return null;
 
   return (
@@ -103,6 +105,19 @@ const ErrorDisplay = ({ error }: ErrorDisplayProps) => {
             Please wait a moment and try again.
           </p>
         </div>
+
+        {onRetry && (
+          <button
+            type="button"
+            onClick={onRetry}
+            className="mt-6 inline-flex items-center justify-center min-h-11 px-6 rounded-full
+                       text-sm font-medium transition-colors
+                       bg-surface-secondary text-text-primary border border-border-primary
+                       hover:bg-surface-primary"
+          >
+            Try again
+          </button>
+        )}
 
         {/* ── Ambient glow ───────────────────────────────────────────────── */}
         {/*

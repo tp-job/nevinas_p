@@ -46,7 +46,12 @@ import { useRepos } from "@/context/RepoContext";
  *   /work/tech-stack already presents from better inputs.
  */
 const Dashboard: FC = () => {
-  const { repos: allRepos, loading: reposLoading } = useRepos();
+  const {
+    repos: allRepos,
+    loading: reposLoading,
+    error: reposError,
+    refetch: refetchRepos,
+  } = useRepos();
 
   // `fatal` because this IS the page — Dashboard renders nothing but the error
   // state without stats, so a 5xx here earns the full-page screen. The shared
@@ -56,6 +61,7 @@ const Dashboard: FC = () => {
     data: stats,
     loading: statsLoading,
     error,
+    refetch: refetchStats,
   } = useFetch(githubApi.getStats, [], {
     errorMessage: "Failed to fetch GitHub data",
     severity: "fatal",
@@ -65,13 +71,25 @@ const Dashboard: FC = () => {
   // the calendar is one section, so a failure here should cost that section,
   // not the page. It also must not gate `loading` — doing so would hold the
   // whole dashboard behind a secondary request.
-  const { data: eventData } = useFetch(githubApi.getEvents, [], {
+  const {
+    data: eventData,
+    error: eventsError,
+    refetch: refetchEvents,
+  } = useFetch(githubApi.getEvents, [], {
     errorMessage: "Failed to fetch GitHub events",
     notifyOnError: false,
   });
   const events = eventData ?? [];
 
   const loading = statsLoading || reposLoading;
+
+  // A sleeping API fails all three together, so retry whichever did — not just
+  // the one this page reports.
+  const retry = () => {
+    refetchStats();
+    if (reposError) refetchRepos();
+    if (eventsError) refetchEvents();
+  };
 
   /* --- Derived data --- */
   const monthlyActivity = stats?.monthlyActivity || [];
@@ -112,7 +130,7 @@ const Dashboard: FC = () => {
     return (
       <>
         <DashboardHeader />
-        <AsyncBoundary loading={loading} error={error}>
+        <AsyncBoundary loading={loading} error={error} onRetry={retry}>
           {null}
         </AsyncBoundary>
       </>

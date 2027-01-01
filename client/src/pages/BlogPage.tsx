@@ -11,7 +11,7 @@ import PageHeader from "@/components/common/PageHeader";
 const BlogPage: FC = () => {
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
 
-  const { data, loading, error } = useFetch(blogsApi.getAll, [], {
+  const { data, loading, error, refetch } = useFetch(blogsApi.getAll, [], {
     // notifyOnError: false — this page renders <ErrorDisplay> inline already.
     errorMessage: "Failed to load blog posts",
     notifyOnError: false,
@@ -53,6 +53,7 @@ const BlogPage: FC = () => {
       <AsyncBoundary
         loading={loading}
         error={error}
+        onRetry={refetch}
         isEmpty={posts.length === 0}
         emptyState={
           <EmptyState

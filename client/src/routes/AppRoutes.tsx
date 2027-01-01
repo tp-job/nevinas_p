@@ -5,6 +5,7 @@ import type { FC } from "react";
 // context
 import { ErrorProvider, useError } from "@/context/ErrorContext";
 import { NotificationProvider } from "@/context/NotificationContext";
+import { RepoProvider } from "@/context/RepoContext";
 import ToastViewport from "@/components/ui/Toast";
 // http error dispatch — apiFetch reports 5xx here so error pages can render
 import { registerErrorHandler } from "@/utils/api";
@@ -117,8 +118,16 @@ const AppRoutesInner: FC = () => {
         <Route path="flutter" element={<FlutterPage />} />
       </Route>
 
-      {/* full-page graph view — outside WorkLayout */}
-      <Route path="/work/repository/graph-view" element={<GraphView />} />
+      {/* full-page graph view — outside WorkLayout, so it needs its own
+          RepoProvider: GraphView calls useRepos(), which throws without one. */}
+      <Route
+        path="/work/repository/graph-view"
+        element={
+          <RepoProvider>
+            <GraphView />
+          </RepoProvider>
+        }
+      />
 
       {/* utility / debug routes */}
       <Route path="/loading" element={<LoadingScreen />} />

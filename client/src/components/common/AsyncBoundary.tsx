@@ -5,6 +5,8 @@ import ErrorDisplay from "@/components/common/server-error/Error";
 export interface AsyncBoundaryProps {
   loading: boolean;
   error?: string | null;
+  /** Re-run the failed request. Adds a "Try again" button to the error state. */
+  onRetry?: () => void;
   /** Render the empty state instead of children when the fetch returned nothing. */
   isEmpty?: boolean;
   /** Copy for the empty state, e.g. "No React projects found". */
@@ -34,13 +36,14 @@ export interface AsyncBoundaryProps {
 const AsyncBoundary: FC<AsyncBoundaryProps> = ({
   loading,
   error,
+  onRetry,
   isEmpty = false,
   emptyMessage = "Nothing to show yet",
   emptyState,
   children,
 }) => {
   if (loading) return <Loading />;
-  if (error) return <ErrorDisplay error={error} />;
+  if (error) return <ErrorDisplay error={error} onRetry={onRetry} />;
   if (isEmpty) {
     if (emptyState) return <>{emptyState}</>;
     return (

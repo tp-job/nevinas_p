@@ -47,12 +47,19 @@ const GraphView: FC = () => {
   // per-repo enrichment are fetched here. This page used to fetch the repo
   // list itself, which meant arriving from /work/repository (where it was
   // already loaded) paid for it a second time.
-  const { repos, loading: reposLoading, error: reposError } = useRepos();
+  const {
+    repos,
+    loading: reposLoading,
+    error: reposError,
+    refetch: refetchRepos,
+  } = useRepos();
 
   const [profile, setProfile] = useState<GitHubProfile | null>(null);
   const [details, setDetails] = useState<Record<string, RepoDetails>>({});
   const [profileLoading, setProfileLoading] = useState(true);
   const [profileError, setProfileError] = useState<string | null>(null);
+  // Bumped by "Try again" to re-run the effect below.
+  const [attempt, setAttempt] = useState(0);
 
   // Either half failing leaves the graph undrawable, so both surface through
   // the one AsyncBoundary below. The repo half reports through the shared
@@ -137,7 +144,16 @@ const GraphView: FC = () => {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [repoKey]);
+  }, [repoKey, attempt]);
+
+  const retry = () => {
+    if (reposError) refetchRepos();
+    if (profileError) {
+      setProfileError(null);
+      setProfileLoading(true);
+      setAttempt((n) => n + 1);
+    }
+  };
 
   const { nodes: initialNodes, edges: initialEdges } = useMemo(() => {
     if (!profile || repos.length === 0) return { nodes: [], edges: [] };
@@ -168,6 +184,7 @@ const GraphView: FC = () => {
       <AsyncBoundary
         loading={loading}
         error={error}
+        onRetry={retry}
         isEmpty={repos.length === 0 || !profile}
         emptyState={
           <div className={styles.container}>

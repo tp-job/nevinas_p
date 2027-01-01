@@ -12,7 +12,7 @@ const Repository: FC = () => {
 
   // Shared across the /work section — see context/RepoContext. The inline
   // <ErrorDisplay> below is why the shared fetch stays notifyOnError: false.
-  const { repos, loading, error } = useRepos();
+  const { repos, loading, error, refetch } = useRepos();
 
   // Get unique languages for filter
   const languages = [
@@ -60,6 +60,7 @@ const Repository: FC = () => {
       <AsyncBoundary
         loading={loading}
         error={error}
+        onRetry={refetch}
         isEmpty={repositories.length === 0}
         emptyState={
           <div className="text-center py-12 rounded-xl bg-surface-secondary border border-border-primary/50">

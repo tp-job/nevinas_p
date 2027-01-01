@@ -305,7 +305,7 @@ export default function LoadingScreen({ onComplete }: { onComplete?: () => void 
   const JP =
     '"Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", ' +
     'Meiryo, "Noto Sans CJK JP", sans-serif';
-  const EN = '"Inter", system-ui, sans-serif';
+  const EN = '"Inter Variable", system-ui, sans-serif';
 
   return (
     <div role="status" aria-label="Loading" aria-busy={!done}
