@@ -10,9 +10,14 @@
 name: CI
 
 on:
+  # Branches run through their pull request; pushing to every branch as well
+  # ran each PR commit twice.
   push:
-    branches: ['**']
+    branches: [main]
   pull_request:
+
+permissions:
+  contents: read
 
 # A newer push to the same branch supersedes an in-flight run.
 concurrency:
@@ -23,19 +28,23 @@ jobs:
   client:
     name: client — typecheck, lint, build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     defaults:
       run:
         working-directory: client
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version-file: .nvmrc
           cache: npm
           cache-dependency-path: client/package-lock.json
 
       - run: npm ci
+
+      - name: Audit (high and critical)
+        run: npm audit --audit-level=high
 
       # `npm run build` is `vite build`, which does NOT typecheck — esbuild
       # strips types without checking them. tsc has to run as its own step or
@@ -53,25 +62,32 @@ jobs:
       - name: Test
         run: npm run test
 
+      - name: Docs match the code
+        run: npm run docs:check
+
       - name: Build
         run: npm run build
 
   server:
     name: server — typecheck, lint, build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     defaults:
       run:
         working-directory: server
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version-file: .nvmrc
           cache: npm
           cache-dependency-path: server/package-lock.json
 
       - run: npm ci
+
+      - name: Audit (high and critical)
+        run: npm audit --audit-level=high
 
       - name: Typecheck
         run: npm run typecheck
@@ -81,3 +97,33 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      # Runs against dist/, so it has to follow the build.
+      - name: Test
+        run: npm test
+
+  # The unit tests never render a page. This serves both production builds and
+  # opens every route in the runner's Chrome.
+  smoke:
+    name: smoke — every route against both builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            client/package-lock.json
+            server/package-lock.json
+
+      - run: npm ci && npm run build
+        working-directory: server
+
+      - run: npm ci && npm run build
+        working-directory: client
+
+      - run: npm run smoke
+        working-directory: client
