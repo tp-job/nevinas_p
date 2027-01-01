@@ -35,6 +35,8 @@ const Header: FC = () => {
             <img
               src={avatarUrl}
               alt="profile"
+              width={240}
+              height={240}
               fetchPriority="high"
               decoding="async"
               className="object-cover w-40 h-40 sm:w-60 sm:h-60 rounded-full shadow-glow border border-light-border dark:border-dark-border"
@@ -49,7 +51,7 @@ const Header: FC = () => {
               avatar === "nevinas" ? "ring-periwinkle" : "ring-light-border"
             } shadow hover:-translate-y-1 duration-500`}
           >
-            <img src={Assets.nevinas} alt="nevinas" className="object-cover w-full h-full" />
+            <img src={Assets.nevinas} alt="nevinas" width={80} height={80} className="object-cover w-full h-full" />
           </button>
 
           {/* Changli — bottom-left */}
@@ -60,7 +62,7 @@ const Header: FC = () => {
               avatar === "changli" ? "ring-periwinkle" : "ring-light-border"
             } shadow hover:-translate-y-1 duration-500`}
           >
-            <img src={Assets.changli} alt="changli" className="object-cover w-full h-full" />
+            <img src={Assets.changliThumb} alt="changli" width={96} height={96} className="object-cover w-full h-full" />
           </button>
 
           {/* Feixiao — right */}
@@ -71,7 +73,7 @@ const Header: FC = () => {
               avatar === "feixiao" ? "ring-periwinkle" : "ring-light-border"
             } shadow hover:-translate-y-1 duration-500`}
           >
-            <img src={Assets.feixiao} alt="feixiao" className="object-cover w-full h-full" />
+            <img src={Assets.feixiaoThumb} alt="feixiao" width={96} height={96} className="object-cover w-full h-full" />
           </button>
         </div>
 
