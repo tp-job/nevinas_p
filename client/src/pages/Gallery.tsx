@@ -3,6 +3,7 @@ import type { CSSProperties, FC, MouseEvent } from "react";
 import { motion } from "framer-motion";
 import AsyncBoundary from "@/components/common/AsyncBoundary";
 import { galleryApi } from "@/utils/api";
+import { galleryCategory, nextImageSource, thumbUrl } from "@/utils/gallery";
 import { useFetch } from "@/hooks/useFetch";
 import PageHeader from "@/components/common/PageHeader";
 
@@ -18,11 +19,11 @@ const categories = [
   { id: "travel", label: "Travel", icon: "ri-flight-takeoff-line" },
 ];
 
-/** The grid's copy of an image; see scripts/build-gallery-thumbs.mjs. */
-const thumbUrl = (img: string): string =>
-  img
-    .replace("/uploads/images/", "/uploads/thumbs/")
-    .replace(/\.\w+$/, ".webp");
+/** Swap a broken image for the next candidate, and stop when none is left. */
+const showNextSource = (target: HTMLImageElement, img: string) => {
+  const next = nextImageSource(img, target.getAttribute("src") ?? "");
+  if (next) target.src = next;
+};
 
 const Gallery: FC = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -45,36 +46,20 @@ const Gallery: FC = () => {
   const openLightbox = (index: number) => setSelectedIndex(index);
   const closeLightbox = () => setSelectedIndex(null);
 
-  // Filter gallery items by category
-  const filteredGallery = useMemo(() => {
-    if (activeCategory === "all") return gallery;
+  // Only the categories that have pictures: a tab that can never show anything
+  // is a dead end. The rest appear once images are filed under them.
+  const visibleCategories = useMemo(() => {
+    const used = new Set(gallery.map(galleryCategory));
+    return categories.filter(({ id }) => id === "all" || used.has(id));
+  }, [gallery]);
 
-    // Try to match category from image name or path
-    return gallery.filter((item) => {
-      const name = (item.name || "").toLowerCase();
-      const img = (item.img || "").toLowerCase();
-      const category = (item.category || "").toLowerCase();
-
-      // Match category keywords
-      const categoryKeywords: Record<string, string[]> = {
-        tongren: ["Tongren", "architecture", "building", "structure"],
-        chongqing: ["Chongqing", "nature", "landscape", "forest", "tree"],
-        exhibition: ["Exhibition", "gallery", "art"],
-        bangkok: ["Bangkok", "bkk", "thailand"],
-        vintage: ["Vintage", "old", "retro"],
-        history: ["History", "historical", "ancient"],
-        travel: ["Travel", "trip", "journey"],
-      };
-
-      const keywords = categoryKeywords[activeCategory] || [];
-      return keywords.some(
-        (keyword) =>
-          name.includes(keyword) ||
-          img.includes(keyword) ||
-          category.includes(keyword),
-      );
-    });
-  }, [gallery, activeCategory]);
+  const filteredGallery = useMemo(
+    () =>
+      activeCategory === "all"
+        ? gallery
+        : gallery.filter((item) => galleryCategory(item) === activeCategory),
+    [gallery, activeCategory],
+  );
 
   const showPrev = useCallback(
     (e?: MouseEvent<HTMLButtonElement>) => {
@@ -206,7 +191,7 @@ const Gallery: FC = () => {
         {/* Tab strip — horizontally scrollable, ink-stroke active indicator */}
         <div className="relative">
           <div className="flex items-stretch overflow-x-auto scrollbar-hide">
-            {categories.map((category) => {
+            {visibleCategories.map((category) => {
               const isActive = activeCategory === category.id;
               return (
                 <button
@@ -302,14 +287,7 @@ const Gallery: FC = () => {
                 alt={item.name || "Gallery Item"}
                 loading="lazy"
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                onError={(e) => {
-                  // No thumbnail (a fresh upload): try the original once.
-                  const target = e.target as HTMLImageElement;
-                  target.src =
-                    target.getAttribute("src") === item.img
-                      ? "https://placehold.co/400x400?text=Image+Not+Found"
-                      : item.img;
-                }}
+                onError={(e) => showNextSource(e.currentTarget, item.img)}
               />
             </button>
           ))}
@@ -344,11 +322,12 @@ const Gallery: FC = () => {
                 src={filteredGallery[selectedIndex].img}
                 alt={filteredGallery[selectedIndex].name || "Gallery Item"}
                 className="max-h-[80vh] w-auto rounded-lg shadow-2xl"
-                onError={(e) => {
-                  const target = e.target as HTMLImageElement;
-                  target.src =
-                    "https://placehold.co/800x600?text=Image+Not+Found";
-                }}
+                onError={(e) =>
+                  showNextSource(
+                    e.currentTarget,
+                    filteredGallery[selectedIndex].img,
+                  )
+                }
               />
               <button
                 onClick={showPrev}
