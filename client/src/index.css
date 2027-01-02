@@ -205,7 +205,6 @@
 @import './styles/components/_globals.css' layer(components);
 @import './styles/components/_animations.css' layer(components);
 @import './styles/components/_cards.css' layer(components);
-@import './styles/components/_timeline.css' layer(components);
 @import './styles/components/_portfolio.css' layer(components);
 @import './styles/layouts/_responsive.css' layer(layouts);
 @import './styles/animations/_keyframes.css'; /* Animation Keyframes */

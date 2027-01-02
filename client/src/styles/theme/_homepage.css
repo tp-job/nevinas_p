@@ -106,23 +106,6 @@
 
   /* ── Component-Specific Token Scopes ── */
 
-  /* Slide Container Tokens */
-  .homepage-slide-container {
-    --slide-height: 100svh;
-    --slide-transition: transform 0.3s ease-out;
-    --slide-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-    --slide-backdrop: rgba(0, 0, 0, 0.05);
-  }
-
-  /* Animation Tokens */
-  .homepage-animation {
-    --animation-duration-fast: 0.3s;
-    --animation-duration-medium: 0.6s;
-    --animation-duration-slow: 1s;
-    --animation-timing-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
-    --animation-timing-smooth: cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
   /* Responsive Breakpoints */
   @media (max-width: 1024px) {
     .homepage-theme {

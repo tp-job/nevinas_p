@@ -8,13 +8,6 @@
       animation-play-state: paused;
   }
 
-  .marquee-container {
-      position: relative;
-      overflow: hidden;
-      mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
-  }
-
   .marquee-track {
       display: inline-flex;
       white-space: nowrap;
@@ -25,16 +18,6 @@
   .marquee-text {
       white-space: nowrap;
       padding-right: 2rem;
-  }
-
-  /* Infinite scroll bar animation */
-  .animate-infinite-scroll {
-      animation: infinite-scroll linear infinite;
-      will-change: transform;
-  }
-
-  .animate-infinite-scroll:hover {
-      animation-play-state: paused;
   }
 
   /* Hide scrollbar */

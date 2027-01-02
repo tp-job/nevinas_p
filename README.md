@@ -181,7 +181,7 @@ tokens → reset → base → components → layouts → theme
   re-points every meaning-level token, so the whole product themes in lockstep.
 
 Beneath the styles, the shape is a small MERN-adjacent stack: React 19 + Vite on
-the front, Express 5 + Zod on the back, and **JSON files as the store** — no
+the front, Express 5 on the back, and **JSON files as the store** — no
 database. Global state is React Context only.
 
 ## Signature Craft

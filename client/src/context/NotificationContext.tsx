@@ -34,7 +34,6 @@ export interface NotificationContextValue {
   /** Show one. Returns its id, or the existing id if de-duplicated. */
   notify: (input: NotifyInput) => string;
   dismiss: (id: string) => void;
-  clear: () => void;
 }
 
 /**
@@ -134,12 +133,6 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
     [commit, scheduleDismiss],
   );
 
-  const clear = useCallback(() => {
-    timers.current.forEach((t) => window.clearTimeout(t));
-    timers.current.clear();
-    commit([]);
-  }, [commit]);
-
   // Capture the map itself — `timers.current` would be re-read at unmount,
   // which is the stale-ref trap this cleanup exists to avoid.
   useEffect(() => {
@@ -151,8 +144,8 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ notifications, notify, dismiss, clear }),
-    [notifications, notify, dismiss, clear],
+    () => ({ notifications, notify, dismiss }),
+    [notifications, notify, dismiss],
   );
 
   return (

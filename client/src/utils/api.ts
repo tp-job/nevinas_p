@@ -130,28 +130,19 @@ export interface GitHubEvent {
 // HTTP layer
 // ----------------------------
 
-/** One field-level validation failure, as produced by the Zod middleware. */
-export interface FieldError {
-  field: string;
-  message: string;
-}
-
 /**
  * Error thrown for any failed API call.
  *
  * Carries what the SERVER actually said rather than a generic string. The
- * backend speaks three shapes and this type flattens all of them:
+ * backend speaks two shapes and this type flattens both:
  *
  *   { success: false, message, error? }        — responseHelpers / 404 / 500
- *   { success: false, errors: [{field,message}] } — Zod validate middleware
  *   (no body / unparseable)                    — network failure, timeout, proxy
  *
  * `status` is 0 for failures that never produced an HTTP response at all.
  */
 export class ApiError extends Error {
   status: number;
-  /** Field-level failures from the Zod middleware, when present. */
-  fieldErrors?: FieldError[];
   /** True when the request was aborted by our own timeout. */
   isTimeout: boolean;
   /** True when the request never reached the server (offline, DNS, CORS). */
@@ -160,16 +151,11 @@ export class ApiError extends Error {
   constructor(
     status: number,
     message?: string,
-    opts: {
-      fieldErrors?: FieldError[];
-      isTimeout?: boolean;
-      isNetwork?: boolean;
-    } = {},
+    opts: { isTimeout?: boolean; isNetwork?: boolean } = {},
   ) {
     super(message ?? `Request failed (${status})`);
     this.name = "ApiError";
     this.status = status;
-    this.fieldErrors = opts.fieldErrors;
     this.isTimeout = opts.isTimeout ?? false;
     this.isNetwork = opts.isNetwork ?? false;
   }
@@ -252,28 +238,15 @@ export interface ApiRequestOptions {
 }
 
 /** Pull whatever the server said out of an error response body. */
-async function readErrorBody(
-  res: Response,
-): Promise<{ message?: string; fieldErrors?: FieldError[] }> {
+async function readErrorMessage(res: Response): Promise<string | undefined> {
   try {
     const json = await res.json();
-    if (!json || typeof json !== "object") return {};
-    const fieldErrors = Array.isArray(json.errors)
-      ? (json.errors as FieldError[])
-      : undefined;
+    if (typeof json?.message === "string") return json.message;
     // `error` carries the underlying detail in development builds.
-    const message =
-      typeof json.message === "string"
-        ? json.message
-        : typeof json.error === "string"
-          ? json.error
-          : fieldErrors?.length
-            ? fieldErrors.map((e) => `${e.field}: ${e.message}`).join(", ")
-            : undefined;
-    return { message, fieldErrors };
+    return typeof json?.error === "string" ? json.error : undefined;
   } catch {
     // Non-JSON body (proxy HTML, empty 502). Nothing to salvage.
-    return {};
+    return undefined;
   }
 }
 
@@ -316,8 +289,7 @@ async function apiFetch<T>(
   }
 
   if (!res.ok) {
-    const { message, fieldErrors } = await readErrorBody(res);
-    throw new ApiError(res.status, message, { fieldErrors });
+    throw new ApiError(res.status, await readErrorMessage(res));
   }
 
   const json = await res.json();
@@ -377,8 +349,6 @@ export interface BlogData {
 
 export const blogsApi = {
   getAll: (o?: ApiRequestOptions) => apiFetch<BlogData[]>("/api/blogs", o),
-  getById: (id: string, o?: ApiRequestOptions) =>
-    apiFetch<BlogData>(`/api/blogs/${id}`, o),
 };
 
 export interface GalleryItem {
