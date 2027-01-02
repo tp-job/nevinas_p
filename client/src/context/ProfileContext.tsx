@@ -7,6 +7,7 @@ import {
 } from "react";
 import type { ReactNode } from "react";
 import { Assets } from "@/data/homeData";
+import { readStorage, writeStorage } from "@/utils/storage";
 
 // Define the shape of the context value
 interface ProfileContextType {
@@ -35,12 +36,12 @@ interface ProfileProviderProps {
 
 export const ProfileProvider = ({ children }: ProfileProviderProps) => {
   const [avatar, setAvatar] = useState<string>(() => {
-    const saved = localStorage.getItem("avatar");
+    const saved = readStorage("avatar");
     return saved || "nevinas";
   });
 
   useEffect(() => {
-    localStorage.setItem("avatar", avatar);
+    writeStorage("avatar", avatar);
   }, [avatar]);
 
   const avatarMap = useMemo<Record<string, string>>(
