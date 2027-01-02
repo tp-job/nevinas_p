@@ -121,10 +121,7 @@ const GlassSurface: React.FC<GlassSurfaceProps> = ({
 
   const isDarkMode = useDarkMode();
 
-  const generateDisplacementMap = useCallback(() => {
-    const rect = containerRef.current?.getBoundingClientRect();
-    const actualWidth = rect?.width || 400;
-    const actualHeight = rect?.height || 200;
+  const generateDisplacementMap = useCallback((actualWidth: number, actualHeight: number) => {
     const edgeSize = Math.min(actualWidth, actualHeight) * (borderWidth * 0.5);
 
     const svgContent = `
@@ -149,12 +146,7 @@ const GlassSurface: React.FC<GlassSurfaceProps> = ({
     return `data:image/svg+xml,${encodeURIComponent(svgContent)}`;
   }, [borderWidth, borderRadius, brightness, opacity, blur, mixBlendMode, redGradId, blueGradId]);
 
-  const updateDisplacementMap = useCallback(() => {
-    feImageRef.current?.setAttribute('href', generateDisplacementMap());
-  }, [generateDisplacementMap]);
-
   useEffect(() => {
-    updateDisplacementMap();
     [
       { ref: redChannelRef, offset: redOffset },
       { ref: greenChannelRef, offset: greenOffset },
@@ -168,46 +160,30 @@ const GlassSurface: React.FC<GlassSurfaceProps> = ({
     });
 
     gaussianBlurRef.current?.setAttribute('stdDeviation', displace.toString());
-  }, [
-    updateDisplacementMap,
-    width,
-    height,
-    borderRadius,
-    borderWidth,
-    brightness,
-    opacity,
-    blur,
-    displace,
-    distortionScale,
-    redOffset,
-    greenOffset,
-    blueOffset,
-    xChannel,
-    yChannel,
-    mixBlendMode
-  ]);
+  }, [displace, distortionScale, redOffset, greenOffset, blueOffset, xChannel, yChannel]);
 
   useEffect(() => {
     setSvgSupported(supportsSVGFilters(filterId));
   }, [filterId]);
 
+  // The map is sized to the surface. The observer hands the size over after
+  // layout, so nothing here asks for it (getBoundingClientRect at mount forced
+  // an extra layout of the whole page). Only the SVG filter path uses the map.
   useEffect(() => {
-    if (!containerRef.current) return;
+    const surface = containerRef.current;
+    if (!surface || !svgSupported) return;
 
-    const resizeObserver = new ResizeObserver(() => {
-      setTimeout(updateDisplacementMap, 0);
+    const resizeObserver = new ResizeObserver(([entry]) => {
+      const box = entry.borderBoxSize[0];
+      feImageRef.current?.setAttribute(
+        'href',
+        generateDisplacementMap(box.inlineSize || 400, box.blockSize || 200),
+      );
     });
 
-    resizeObserver.observe(containerRef.current);
-
-    return () => {
-      resizeObserver.disconnect();
-    };
-  }, [updateDisplacementMap]);
-
-  useEffect(() => {
-    setTimeout(updateDisplacementMap, 0);
-  }, [updateDisplacementMap, width, height]);
+    resizeObserver.observe(surface, { box: 'border-box' });
+    return () => resizeObserver.disconnect();
+  }, [generateDisplacementMap, svgSupported]);
 
   const supportsBackdropFilter = () => {
     if (typeof window === 'undefined') return false;

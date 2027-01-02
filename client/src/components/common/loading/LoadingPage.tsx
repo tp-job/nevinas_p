@@ -146,7 +146,7 @@ function WaveformSVG({ active = true }) {
       {Array.from({length:5}).map((_,i)=>(
         <rect key={i} x={i*6} y="2" width="3" height="10" rx="1"
               fill={`url(#${id}-eq)`}
-              style={active ? {animation:`na-eq .65s ease-in-out ${DELAYS[i]}s infinite alternate`} : undefined} />
+              style={active ? {animation:`na-eq .65s ease-in-out ${DELAYS[i]}s infinite alternate`, transformBox:"fill-box", transformOrigin:"top"} : undefined} />
       ))}
     </svg>
   );
@@ -202,11 +202,13 @@ function ProgressBar({ progress }: { progress: number }) {
                   borderRadius:"1px", position:"relative", overflow:"hidden" }}>
       <motion.div
         style={{
-          position:"absolute", top:0, left:0, height:"100%", borderRadius:"1px",
+          position:"absolute", top:0, left:0, width:"100%", height:"100%", borderRadius:"1px",
+          transformOrigin:"left",
           background:`linear-gradient(90deg, ${C.charcoal} 0%, ${C.haze} 35%, ${C.cool} 65%, ${C.periwinkle} 100%)`,
         }}
-        initial={{ width:"0%" }}
-        animate={{ width:`${progress}%` }}
+        // scaleX, not width: width would re-run layout on every frame.
+        initial={{ scaleX: 0 }}
+        animate={{ scaleX: progress / 100 }}
         transition={{ duration: 0.5, ease: EASE_OUT }}
       />
     </div>
@@ -219,8 +221,10 @@ function ScanLine() {
     <div aria-hidden="true"
          style={{ position:"absolute", inset:0, overflow:"hidden", pointerEvents:"none", opacity:0.022 }}>
       <div style={{
-        position:"absolute", left:0, right:0, height:"3px",
-        background:`linear-gradient(to bottom, transparent, rgba(200,205,235,0.9), transparent)`,
+        // Full height with a 3px line painted at its top, so the sweep can be a
+        // transform instead of an animated `top`.
+        position:"absolute", inset:0,
+        background:`linear-gradient(to bottom, transparent, rgba(200,205,235,0.9), transparent) top / 100% 3px no-repeat`,
         animation:"na-scan 14s linear infinite",
       }} />
     </div>
@@ -263,8 +267,8 @@ export default function LoadingScreen({ onComplete }: { onComplete?: () => void 
       const s = document.createElement("style");
       s.id = "__na-kf";
       s.textContent = `
-        @keyframes na-eq    { from{height:3px;} to{height:11px;} }
-        @keyframes na-scan  { 0%{top:-4px;} 100%{top:100%;} }
+        @keyframes na-eq    { from{transform:scaleY(0.3);} to{transform:scaleY(1.1);} }
+        @keyframes na-scan  { 0%{transform:translateY(-4px);} 100%{transform:translateY(100%);} }
         @keyframes na-blink { 0%,100%{opacity:1;} 50%{opacity:0.12;} }
         @keyframes na-pulse { 0%,100%{opacity:0.55;transform:scale(1);}
                               50%{opacity:1;transform:scale(1.4);} }
