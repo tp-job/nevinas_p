@@ -262,16 +262,23 @@ export async function syncGitHub(): Promise<void> {
         const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
         console.log(`[GitHub Sync] Completed in ${elapsed}s — ${repos.length} repos, ${events.length} events`);
     } catch (err) {
-        console.error('[GitHub Sync] Error:', (err as Error).message);
-        console.error('[GitHub Sync] Existing data in files will be served (stale but usable)');
+        console.error('[GitHub Sync] Failed. Existing data in files will be served (stale but usable)');
+        // The callers report it: POST /sync must not answer "success" here.
+        throw err;
     }
 }
 
 // Run standalone if called directly
 if (require.main === module) {
     dataStore.init();
-    syncGitHub().then(() => {
-        console.log('Sync complete.');
-        process.exit(0);
-    });
+    syncGitHub().then(
+        () => {
+            console.log('Sync complete.');
+            process.exit(0);
+        },
+        (err: Error) => {
+            console.error('Sync failed:', err.message);
+            process.exit(1);
+        },
+    );
 }

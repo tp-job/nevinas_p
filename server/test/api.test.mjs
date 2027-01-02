@@ -1,7 +1,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { cpSync, mkdtempSync, readdirSync, rmSync, unlinkSync } from 'node:fs';
+import { cpSync, mkdtempSync, readdirSync, renameSync, rmSync, unlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,15 +11,17 @@ const uploads = join(root, 'uploads', 'images');
 const TOKEN = 'test-token';
 const OPEN = 'http://127.0.0.1:3911'; // ADMIN_TOKEN set
 const CLOSED = 'http://127.0.0.1:3912'; // ADMIN_TOKEN unset
+const CRASHED = 'http://127.0.0.1:3913'; // github.json missing, only its .bak left
 
 const servers = [];
 const dirs = [];
 let existing;
 
-async function start(url, adminToken) {
+async function start(url, adminToken, prepare = () => {}) {
     const data = mkdtempSync(join(tmpdir(), 'api-test-'));
     cpSync(join(root, 'dist', 'data'), data, { recursive: true });
     dirs.push(data);
+    prepare(data);
     // Every variable the server reads is set here, so a local .env cannot leak in.
     const env = {
         ...process.env,
@@ -43,7 +45,13 @@ async function start(url, adminToken) {
 }
 
 before(async () => {
-    await Promise.all([start(OPEN, TOKEN), start(CLOSED, '')]);
+    await Promise.all([
+        start(OPEN, TOKEN),
+        start(CLOSED, ''),
+        start(CRASHED, '', (data) => {
+            renameSync(join(data, 'github.json'), join(data, 'github.json.bak'));
+        }),
+    ]);
     existing = new Set(readdirSync(uploads));
 });
 
@@ -107,4 +115,18 @@ test('GitHub proxy only forwards repositories from the synced list', async () =>
             assert.equal(res.status, 404, `${name}/${tail}`);
         }
     }
+});
+
+test('a failed GitHub sync is reported as a failure', async () => {
+    const res = await fetch(`${OPEN}/api/github/sync`, {
+        method: 'POST',
+        headers: { authorization: `Bearer ${TOKEN}` },
+    });
+    assert.equal(res.status, 500);
+    assert.equal((await res.json()).success, false);
+});
+
+test('a data file lost mid-write is restored from its backup', async () => {
+    const res = await fetch(`${CRASHED}/api/github/repos`);
+    assert.ok((await res.json()).count > 0);
 });

@@ -81,7 +81,7 @@ class FileManager<T> {
     /**
      * Atomic write with corruption guard:
      *   1. Write to .tmp
-     *   2. Rename current → .bak
+     *   2. Copy current → .bak, so the target never goes missing
      *   3. Rename .tmp → target (atomic on same FS)
      */
     writeAll(data: T): void {
@@ -94,7 +94,7 @@ class FileManager<T> {
 
         // Step 2: backup current file (if exists)
         if (fs.existsSync(this.filePath)) {
-            fs.renameSync(this.filePath, bakPath);
+            fs.copyFileSync(this.filePath, bakPath);
         }
 
         // Step 3: atomic rename tmp → target
@@ -205,7 +205,9 @@ class DataStore {
         const files = ['blogs.json', 'projects.json', 'gallery.json', 'github.json'];
         for (const file of files) {
             const fp = path.join(resolvedDir, file);
-            if (!fs.existsSync(fp)) {
+            // With a .bak present, readAll() restores it. An empty file here
+            // would hide the backup and serve zero records.
+            if (!fs.existsSync(fp) && !fs.existsSync(fp + '.bak')) {
                 // Create empty defaults
                 const isGithub = file === 'github.json';
                 const defaultData = isGithub
