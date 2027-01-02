@@ -34,7 +34,8 @@ async function start(url, adminToken) {
         stdio: 'ignore',
     });
     servers.push(child);
-    for (let i = 0; i < 50; i++) {
+    // 30 s: a busy machine can take well over 5 s to start the API.
+    for (let i = 0; i < 300; i++) {
         if (await fetch(`${url}/health`).then((r) => r.ok, () => false)) return;
         await new Promise((done) => setTimeout(done, 100));
     }
@@ -42,8 +43,7 @@ async function start(url, adminToken) {
 }
 
 before(async () => {
-    await start(OPEN, TOKEN);
-    await start(CLOSED, '');
+    await Promise.all([start(OPEN, TOKEN), start(CLOSED, '')]);
     existing = new Set(readdirSync(uploads));
 });
 
@@ -93,4 +93,18 @@ test('upload takes the extension from the type, not the filename', async () => {
 test('upload rejects SVG and files over 10 MB', async () => {
     assert.equal((await upload(OPEN, { token: TOKEN, type: 'image/svg+xml' })).status, 415);
     assert.equal((await upload(OPEN, { token: TOKEN, size: 11 * 1024 * 1024 })).status, 400);
+});
+
+test('GitHub proxy only forwards repositories from the synced list', async () => {
+    const { data } = await (await fetch(`${OPEN}/api/github/repos`)).json();
+    const known = await fetch(`${OPEN}/api/github/repos/${data[0].name}/languages`);
+    assert.equal(known.status, 200);
+
+    // "../../user/repos?" would reach /user/repos with the server's own token.
+    for (const name of ['..%2F..%2Fuser%2Frepos%3F', '..%2F..%2Fuser%3F', 'not-in-the-list']) {
+        for (const tail of ['languages', 'readme']) {
+            const res = await fetch(`${OPEN}/api/github/repos/${name}/${tail}`);
+            assert.equal(res.status, 404, `${name}/${tail}`);
+        }
+    }
 });

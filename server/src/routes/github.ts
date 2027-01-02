@@ -8,6 +8,16 @@ import { requireAdmin } from '../middleware/requireAdmin';
 
 const router = Router();
 
+/**
+ * Every `/:name` route below calls GitHub with the server's token. Only names in
+ * the synced public list get through: `../../user/repos?` would otherwise turn
+ * the path into another endpoint, and a guessed name could reach a private repo.
+ */
+router.param('name', (_req, res, next, name: string) => {
+    if (dataStore.github.readAll().repos.some((repo) => repo.name === name)) next();
+    else send404(res, 'Repository not found');
+});
+
 // ---------- GET /api/github/profile ----------
 router.get('/profile', (_req: Request, res: Response): void => {
     const github = dataStore.github.readAll();
