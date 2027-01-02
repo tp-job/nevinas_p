@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "gallery:thumbs": "node scripts/build-gallery-thumbs.mjs",
     "icons:subset": "node scripts/build-remixicon-subset.mjs",
     "models:optimize": "node scripts/optimize-models.mjs",
     "lint": "eslint .",
@@ -50,6 +51,7 @@
     "globals": "^16.4.0",
     "jsdom": "^29.1.1",
     "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
     "subset-font": "^2.10.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.45.0",

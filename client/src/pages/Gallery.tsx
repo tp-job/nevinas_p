@@ -18,6 +18,12 @@ const categories = [
   { id: "travel", label: "Travel", icon: "ri-flight-takeoff-line" },
 ];
 
+/** The grid's copy of an image; see scripts/build-gallery-thumbs.mjs. */
+const thumbUrl = (img: string): string =>
+  img
+    .replace("/uploads/images/", "/uploads/thumbs/")
+    .replace(/\.\w+$/, ".webp");
+
 const Gallery: FC = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>("all");
@@ -292,15 +298,17 @@ const Gallery: FC = () => {
               className="aspect-square relative group overflow-hidden rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-global-blue"
             >
               <img
-                src={item.img}
+                src={thumbUrl(item.img)}
                 alt={item.name || "Gallery Item"}
                 loading="lazy"
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 onError={(e) => {
+                  // No thumbnail (a fresh upload): try the original once.
                   const target = e.target as HTMLImageElement;
                   target.src =
-                    "https://placehold.co/400x400?text=Image+Not+Found";
-                  target.onerror = null;
+                    target.getAttribute("src") === item.img
+                      ? "https://placehold.co/400x400?text=Image+Not+Found"
+                      : item.img;
                 }}
               />
             </button>

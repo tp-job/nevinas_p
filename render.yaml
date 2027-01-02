@@ -1,0 +1,54 @@
+# Render Blueprint for both services.
+#
+# NOT YET CHECKED against the live dashboard. This file changes nothing until a
+# Blueprint is created from it. Before that:
+#   1. Dashboard > select both services > "Generate Blueprint", and compare the
+#      names, commands, plan and env var keys with what is written here.
+#   2. Blueprints match services by name. Read the plan Render shows before
+#      approving: it must update the two existing services, not create copies
+#      with a suffixed name.
+# Without a Blueprint, add the cache header by hand instead: static site >
+# Headers > path /assets/*, Cache-Control, public, max-age=31536000, immutable.
+services:
+  - type: web
+    name: nevinas-p
+    runtime: static
+    rootDir: client
+    buildCommand: npm ci --include=dev && npm run build
+    staticPublishPath: dist
+    headers:
+      # Vite puts a content hash in every file name under /assets.
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: VITE_API_URL
+        value: https://nevinas-p-api.onrender.com
+      - key: VITE_WEB3FORMS_KEY
+        sync: false
+
+  - type: web
+    name: nevinas-p-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: GITHUB_USERNAME
+        value: tp-job
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: ADMIN_TOKEN
+        sync: false
