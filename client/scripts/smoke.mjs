@@ -31,16 +31,27 @@ cpSync(join(server, 'dist', 'data'), data, { recursive: true });
 const api = spawn(process.execPath, ['--require', './test/offline.cjs', 'dist/server.js'], {
   cwd: server,
   env: { ...process.env, PORT: '3000', DATA_DIR: data, GITHUB_TOKEN: '', ADMIN_TOKEN: '' },
-  stdio: 'ignore',
+  stdio: ['ignore', 'pipe', 'pipe'],
 });
+// Kept only to explain a failed start. Reading it also stops the pipes filling up.
+let apiLog = '';
+const keep = (chunk) => { apiLog = (apiLog + chunk).slice(-4000); };
+api.stdout.on('data', keep);
+api.stderr.on('data', keep);
+
+// A busy machine can take well over 5 s to start the API.
+const API_WAIT_MS = 30_000;
 
 let web;
 let browser;
 const failures = [];
 try {
-  for (let i = 0; ; i++) {
-    if (await fetch('http://127.0.0.1:3000/health').then((r) => r.ok, () => false)) break;
-    if (i === 50) throw new Error('API did not start on :3000 (is server/ built?)');
+  const deadline = Date.now() + API_WAIT_MS;
+  while (!(await fetch('http://127.0.0.1:3000/health').then((r) => r.ok, () => false))) {
+    if (api.exitCode !== null || Date.now() > deadline) {
+      const why = api.exitCode !== null ? `exited with code ${api.exitCode}` : `no answer after ${API_WAIT_MS / 1000} s`;
+      throw new Error(`API did not start on :3000, ${why} (is server/ built?)\n${apiLog}`);
+    }
     await new Promise((done) => setTimeout(done, 100));
   }
   web = await preview({ root: client, preview: { port: 10007, strictPort: true } });
