@@ -1,5 +1,6 @@
 import React from 'react';
-import { motion, useMotionValue, useReducedMotion, useTransform, type MotionStyle } from 'framer-motion';
+import { useMotionValue, useTransform } from 'framer-motion';
+import AnimatedCard from './bento/AnimatedCard';
 import { useSlideScroll } from './slideScroll';
 
 import { Assets } from '@/data/homeData';
@@ -12,7 +13,6 @@ const BentoGrid: React.FC = () => {
   const slideProgress = useSlideScroll();
   const fallbackProgress = useMotionValue(0);
   const progress = slideProgress ?? fallbackProgress;
-  const prefersReducedMotion = useReducedMotion();
 
   // Staggered scroll animation values for all 11 cards
   const c1_opacity = useTransform(progress, [0.26, 0.36, 0.64, 0.74], [0, 1, 1, 0]);
@@ -48,33 +48,6 @@ const BentoGrid: React.FC = () => {
 
   const c11_opacity = useTransform(progress, [0.33, 0.43, 0.57, 0.67], [0, 1, 1, 0]);
   const c11_y = useTransform(progress, [0.33, 0.43, 0.57, 0.67], [30, 0, 0, -30]);
-
-  const staticCardAnimation = prefersReducedMotion ? undefined : { initial: { opacity: 0, y: 20 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true } };
-
-  const AnimatedCard = ({
-    className,
-    style,
-    children,
-    delay = 0,
-  }: {
-    className: string;
-    style?: MotionStyle;
-    children: React.ReactNode;
-    delay?: number;
-  }) => {
-    if (slideProgress) {
-      return (
-        <motion.div style={style} className={className}>
-          {children}
-        </motion.div>
-      );
-    }
-    return (
-      <motion.div className={className} {...staticCardAnimation} transition={delay ? { delay } : undefined}>
-        {children}
-      </motion.div>
-    );
-  };
 
   return (
     <section className="bg-light-bg dark:bg-dark-bg text-light-text dark:text-dark-text w-full py-10 px-4 sm:py-14 sm:px-6 lg:py-16 lg:px-10 flex justify-center items-center overflow-hidden">
