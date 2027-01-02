@@ -47,7 +47,7 @@ const BlogPage: FC = () => {
       <PageHeader
         eyebrow="Developer Analytics"
         title="Blog"
-        jp="ドキュメント"
+        jp="ブログ"
       />
 
       <AsyncBoundary

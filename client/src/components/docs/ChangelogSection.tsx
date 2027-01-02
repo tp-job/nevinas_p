@@ -30,11 +30,11 @@ const ChangelogSection: FC = () => (
               <span className="text-sm font-semibold text-light-text dark:text-dark-text">
                 v{entry.version}
               </span>
-              <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-light-surface-2 dark:bg-dark-surface text-light-text-secondary dark:text-dark-text-secondary">
+              <span className="text-[0.65rem] font-medium px-2 py-0.5 rounded-full bg-light-surface-2 dark:bg-dark-surface text-light-text-secondary dark:text-dark-text-secondary">
                 {entry.date}
               </span>
               {i === 0 && (
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-matte-azure/10 text-matte-azure">
+                <span className="text-[0.65rem] font-semibold px-2 py-0.5 rounded-full bg-matte-azure/10 text-matte-azure">
                   Latest
                 </span>
               )}

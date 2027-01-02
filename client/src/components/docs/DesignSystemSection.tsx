@@ -101,7 +101,7 @@ const Ratio: FC<{ fg: string; bg: string }> = ({ fg, bg }) => {
     <span className="tabular-nums">
       {r.toFixed(2)}
       <span
-        className={`ml-1.5 text-[10px] uppercase tracking-wider ${
+        className={`ml-1.5 text-[0.65rem] uppercase tracking-wider ${
           grade === "Fail"
             ? "text-error"
             : "text-light-text-tertiary dark:text-dark-text-muted"

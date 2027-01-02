@@ -124,7 +124,7 @@
 .introBig {
   font-family: var(--fn-jp);
   font-size:   clamp(50px, 9vw, 130px);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1;
   color:       var(--white);
   margin:      0;
@@ -141,7 +141,7 @@
 
 .introSub {
   font-family:    var(--fn-dis);
-  font-size:      10px;
+  font-size:      0.65rem;
   letter-spacing: 0.6em;
   color:          var(--gold);
   opacity:        0.7;
@@ -159,7 +159,7 @@
 
 .scrollHint span {
   font-family:    var(--fn-dis);
-  font-size:      8px;
+  font-size:      0.65rem;
   letter-spacing: 0.6em;
   color:          var(--gold);
   opacity:        0.6;
@@ -262,7 +262,7 @@
 .panelTitle {
   font-family:   var(--fn-jp);
   font-size:     clamp(32px, 4.2vw, 70px);
-  font-weight:   700;
+  font-weight:   600;
   line-height:   1.1;
   margin-bottom: 20px;
   color:         var(--white);
@@ -283,7 +283,7 @@
   display:        inline-block;
   margin-top:     28px;
   font-family:    var(--fn-dis);
-  font-size:      9px;
+  font-size:      0.65rem;
   letter-spacing: 0.5em;
   color:          var(--gold);
   border:         1px solid var(--corner-border);

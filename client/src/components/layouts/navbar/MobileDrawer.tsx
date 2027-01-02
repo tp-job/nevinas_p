@@ -255,7 +255,7 @@ const MobileDrawer: FC<MobileDrawerProps> = ({
               alt="logo"
             />
             <span
-              className="text-[0.58rem] font-semibold tracking-widest uppercase
+              className="text-[0.65rem] font-semibold tracking-widest uppercase
                          text-cool opacity-50"
             >
               NEVINAS.DEV

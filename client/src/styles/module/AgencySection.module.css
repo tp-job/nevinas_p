@@ -69,7 +69,6 @@
   font-family: var(--font-zen);
   font-size: clamp(0.7rem, 1.4vw, 1rem);
   color: var(--slide-fg-muted);
-  opacity: 0.5;
   letter-spacing: .15em;
   margin-top: .4rem;
 }
@@ -180,7 +179,7 @@
 /* ── Uses var(--font-mono) scoped above ── */
 .descItem {
   font-family: var(--font-mono);
-  font-size: clamp(.58rem, .95vw, .72rem);
+  font-size: clamp(0.65rem, .95vw, .72rem);
   color: var(--slide-fg-2);
   line-height: 1.6;
   font-weight: 300;
@@ -197,7 +196,7 @@
   align-items: center;
   padding: 0 var(--space-12);
   font-family: var(--font-mono);
-  font-size: .54rem;
+  font-size: 0.65rem;
   color: var(--slide-fg-muted);
   letter-spacing: .14em;
   border-bottom: 1px solid var(--slide-border);
@@ -380,7 +379,6 @@
   font-family: var(--font-zen);
   font-size: .72rem;
   color: var(--slide-fg-3);
-  opacity: 0.5;
   letter-spacing: .18em;
   white-space: nowrap;
 }
@@ -436,7 +434,7 @@
 
 .awardTitle {
   font-family: var(--font-mono);
-  font-size: clamp(.56rem, .9vw, .7rem);
+  font-size: clamp(0.65rem, .9vw, .7rem);
   color: var(--slide-fg-2);
   letter-spacing: .04em;
   line-height: 1.45;
@@ -463,7 +461,7 @@
   position: absolute;
   bottom: .8rem;
   right: 1.2rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--slide-fg-3);
   opacity: 0.15;
   font-size: clamp(1.3rem, 2.5vw, 2.4rem);

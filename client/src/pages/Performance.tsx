@@ -166,7 +166,7 @@ const Performance: FC = () => {
                 <span className="text-2xl font-medium text-light-text dark:text-dark-text">
                   {v.value}
                 </span>
-                <span className="text-[10px] font-medium text-light-text-secondary dark:text-dark-text-secondary">
+                <span className="text-[0.65rem] font-medium text-light-text-secondary dark:text-dark-text-secondary">
                   target: {v.target}
                 </span>
               </div>
@@ -355,7 +355,7 @@ const Performance: FC = () => {
               >
                 <div className="shrink-0">
                   <span
-                    className={`text-[10px] font-medium px-1.5 py-0.5 rounded ${api.method === "GET" ? "bg-global-green/10 text-global-green" : "bg-global-yellow/10 text-global-yellow"}`}
+                    className={`text-[0.65rem] font-medium px-1.5 py-0.5 rounded ${api.method === "GET" ? "bg-global-green/10 text-global-green" : "bg-global-yellow/10 text-global-yellow"}`}
                   >
                     {api.method}
                   </span>

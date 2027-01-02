@@ -179,7 +179,7 @@
 /* Uses var(--font-mono) scoped on .slide */
 .featArr {
   font-family: var(--font-mono);
-  font-size: .58rem;
+  font-size: 0.65rem;
   color: var(--slide-fg-muted);
   letter-spacing: .1em;
   margin-bottom: .55rem;
@@ -255,7 +255,7 @@
 /* Uses var(--font-mono) scoped on .slide */
 .featSub {
   font-family: var(--font-mono);
-  font-size: clamp(.58rem, 1vw, .72rem);
+  font-size: clamp(0.65rem, 1vw, .72rem);
   color: var(--slide-fg-2);
   line-height: 1.8;
   max-width: 240px;
@@ -278,7 +278,7 @@
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--font-mono);
-  font-size: .52rem;
+  font-size: 0.65rem;
   color: var(--slide-fg-2);
   letter-spacing: .22em;
   text-transform: uppercase;
@@ -322,6 +322,23 @@
   .feat { max-width: min(280px, 40vw); }
 }
 
+/* Short screens (laptops): two full-height blocks per side do not fit, so the
+   upper pair ran into the lower one. Tighten, and size the figures by height.
+   The section is 100svh but starts below the navbar, so its last --nav-h is
+   off-screen until the slide is scrolled — keep the lower pair above that. */
+@media (min-width: 768px) and (max-height: 860px) {
+  .featTl, .featTr { top: 1.5rem; }
+  .featBl, .featBr { bottom: calc(var(--nav-h) + 1rem); }
+  .featArr         { display: none; }
+  .featIco         { margin-bottom: .35rem; }
+  .featIco svg     { width: 24px; height: 24px; }
+  .featNum         { font-size: min(6vw, 7.5vh); }
+  .featTitle       { font-size: min(2.2vw, 2.8vh); margin-bottom: .3rem; }
+  .featLead        { font-size: min(1.4vw, 2.1vh); line-height: 1.35; }
+  .featLeadMuted   { font-size: .75rem; }
+  .featSub         { line-height: 1.5; max-width: 260px; }
+}
+
 /* ── MOBILE ITEM STYLES ─────────────────────────────────────── */
 .mobileItem {
   width: 100%;
@@ -355,7 +372,7 @@
 /* Uses var(--font-mono) scoped on .slide */
 .mobileSub {
   font-family: var(--font-mono);
-  font-size: clamp(.62rem, 3vw, .72rem);
+  font-size: clamp(0.65rem, 3vw, .72rem);
   color: var(--slide-fg-2);
   line-height: 1.8;
   max-width: 280px;

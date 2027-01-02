@@ -6,7 +6,7 @@ import type { FC } from "react";
 // ─────────────────────────────────────────────────────────────────────────────
 const SectionLabel: FC<{ children: string }> = ({ children }) => (
   <p
-    className="text-[0.58rem] font-semibold tracking-[0.22em] uppercase
+    className="text-[0.65rem] font-semibold tracking-[0.22em] uppercase
                text-cool opacity-60 mb-3"
   >
     {children}

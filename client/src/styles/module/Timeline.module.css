@@ -364,7 +364,7 @@
   border: 1px solid rgba(200, 205, 235, 0.40);
 
   color: var(--color-light-text);
-  font-size: 0.62rem;
+  font-size: 0.65rem;
   font-weight: 600;                           /* font-semibold — label exception DS §2.2 */
   letter-spacing: 0.14em;
   text-transform: uppercase;

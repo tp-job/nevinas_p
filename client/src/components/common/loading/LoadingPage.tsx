@@ -185,7 +185,7 @@ function AuroraBand() {
         <rect width="100%" height="1" fill={`url(#${id}-ab)`} />
       </svg>
       {/* HUD tick mark at end */}
-      <span style={{ fontSize: "8px", color: `rgba(200,205,235,0.25)`, letterSpacing: 0, lineHeight: 1 }}>
+      <span style={{ fontSize: "0.65rem", color: `rgba(200,205,235,0.25)`, letterSpacing: 0, lineHeight: 1 }}>
         ›
       </span>
     </div>
@@ -389,7 +389,7 @@ export default function LoadingScreen({ onComplete }: { onComplete?: () => void 
                                     background:`rgba(200,205,235,${op})` }} />
             ))}
           </div>
-          <span style={{ fontFamily:EN, fontSize:"0.58rem", fontWeight:600,
+          <span style={{ fontFamily:EN, fontSize:"0.65rem", fontWeight:600,
                          letterSpacing:"0.22em", textTransform:"uppercase",
                          color:`rgba(135,140,180,0.45)` }}>
             NA:SYS&nbsp;&nbsp;//&nbsp;&nbsp;起動シーケンス
@@ -397,7 +397,7 @@ export default function LoadingScreen({ onComplete }: { onComplete?: () => void 
         </div>
         {/* Right — live clock + timezone */}
         <div style={{ display:"flex", alignItems:"center", gap:"8px",
-                      fontFamily:EN, fontSize:"0.58rem", fontWeight:400,
+                      fontFamily:EN, fontSize:"0.65rem", fontWeight:400,
                       letterSpacing:"0.12em", color:`rgba(135,140,180,0.38)` }}>
           <ClockDisplay />
           <span style={{ opacity:0.5 }}>//</span>
@@ -455,7 +455,7 @@ export default function LoadingScreen({ onComplete }: { onComplete?: () => void 
                 </motion.span>
               </AnimatePresence>
               {/* EN echo */}
-              <span style={{ fontFamily:EN, fontSize:"0.56rem", fontWeight:400,
+              <span style={{ fontFamily:EN, fontSize:"0.65rem", fontWeight:400,
                              letterSpacing:"0.16em", textTransform:"uppercase",
                              color:`rgba(135,140,180,0.28)` }}>
                 {phase.en}
@@ -525,7 +525,7 @@ export default function LoadingScreen({ onComplete }: { onComplete?: () => void 
                   <motion.span key={phase.jp + "2"}
                     initial={{opacity:0, x:-4}} animate={{opacity:1, x:0}} exit={{opacity:0, x:4}}
                     transition={{duration:0.28, ease:EASE_SPRING}}
-                    style={{ fontFamily:EN, fontSize:"0.60rem", fontWeight:400,
+                    style={{ fontFamily:EN, fontSize:"0.65rem", fontWeight:400,
                              letterSpacing:"0.18em", textTransform:"uppercase",
                              color:`rgba(135,140,180,0.40)` }}>
                     {phase.en}
@@ -538,7 +538,7 @@ export default function LoadingScreen({ onComplete }: { onComplete?: () => void 
                              fontVariantNumeric:"tabular-nums", letterSpacing:"0.02em",
                              transition:"color 0.4s ease" }}>
                 {pct}
-                <span style={{ fontSize:"0.60rem", fontWeight:300,
+                <span style={{ fontSize:"0.65rem", fontWeight:300,
                                color:`rgba(200,205,235,0.40)`, marginLeft:"1px" }}>%</span>
               </span>
             </div>
@@ -550,7 +550,7 @@ export default function LoadingScreen({ onComplete }: { onComplete?: () => void 
             <div style={{ display:"flex", justifyContent:"space-between", marginTop:"7px" }}>
               {[0,25,50,75,100].map(m => (
                 <span key={m} style={{
-                  fontFamily:EN, fontSize:"0.55rem", fontWeight:400,
+                  fontFamily:EN, fontSize:"0.65rem", fontWeight:400,
                   fontVariantNumeric:"tabular-nums",
                   color: progress>=m ? "rgba(200,205,235,0.22)" : "rgba(200,205,235,0.07)",
                   transition:"color 0.45s ease",
@@ -570,7 +570,7 @@ export default function LoadingScreen({ onComplete }: { onComplete?: () => void 
                            color:`rgba(135,140,180,0.32)` }}>
               ノクターナル アトリエ
             </span>
-            <span style={{ fontFamily:EN, fontSize:"0.56rem", fontWeight:400,
+            <span style={{ fontFamily:EN, fontSize:"0.65rem", fontWeight:400,
                            letterSpacing:"0.14em",
                            color:`rgba(135,140,180,0.24)` }}>
               DS&thinsp;v3.2
@@ -596,7 +596,7 @@ export default function LoadingScreen({ onComplete }: { onComplete?: () => void 
                           animation:"na-blink 2s ease-in-out infinite" }}>
                 キーを押してください
               </p>
-              <p style={{ margin:0, fontFamily:EN, fontSize:"0.58rem", fontWeight:400,
+              <p style={{ margin:0, fontFamily:EN, fontSize:"0.65rem", fontWeight:400,
                           letterSpacing:"0.22em", textTransform:"uppercase",
                           color:`rgba(135,140,180,0.25)`,
                           animation:"na-blink 2s ease-in-out infinite 0.15s" }}>
@@ -627,7 +627,7 @@ export default function LoadingScreen({ onComplete }: { onComplete?: () => void 
             credibility defect the Docs page was just corrected for, except
             this one is on the critical path of every cold visit. */}
         {["React 19", "Vite 7", "Three.js r184"].map((label, i) => (
-          <span key={i} style={{ fontFamily:EN, fontSize:"0.56rem", fontWeight:400,
+          <span key={i} style={{ fontFamily:EN, fontSize:"0.65rem", fontWeight:400,
                                   letterSpacing:"0.14em", textTransform:"uppercase",
                                   color:`rgba(135,140,180,0.22)` }}>
             {label}

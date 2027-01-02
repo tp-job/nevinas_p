@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback, useMemo } from "react";
+import { useEffect, useState, useCallback, useMemo, useRef } from "react";
 import type { CSSProperties, FC, MouseEvent } from "react";
 import { motion } from "framer-motion";
 import AsyncBoundary from "@/components/common/AsyncBoundary";
@@ -92,6 +92,17 @@ const Gallery: FC = () => {
     [filteredGallery],
   );
 
+  // Move focus into the lightbox, and give it back to the thumbnail on close.
+  const lightboxRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!isLightboxOpen) return;
+    const opener = document.activeElement;
+    lightboxRef.current?.querySelector("button")?.focus();
+    return () => {
+      if (opener instanceof HTMLElement) opener.focus();
+    };
+  }, [isLightboxOpen]);
+
   // Keyboard navigation for lightbox
   useEffect(() => {
     if (!isLightboxOpen) return;
@@ -99,6 +110,21 @@ const Gallery: FC = () => {
       if (e.key === "Escape") closeLightbox();
       if (e.key === "ArrowRight") showNext();
       if (e.key === "ArrowLeft") showPrev();
+      if (e.key === "Tab") {
+        // Keep Tab inside the dialog.
+        const buttons = lightboxRef.current?.querySelectorAll("button");
+        if (!buttons?.length) return;
+        const first = buttons[0];
+        const last = buttons[buttons.length - 1];
+        const inside = lightboxRef.current?.contains(document.activeElement);
+        if (e.shiftKey && (!inside || document.activeElement === first)) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (!inside || document.activeElement === last)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -138,7 +164,7 @@ const Gallery: FC = () => {
         <div className="flex items-center justify-between mb-3 px-0.5">
           <div className="flex items-center gap-2.5">
             {/* EN label — DS §2.3 label token */}
-            <span className="text-[10px] font-semibold tracking-[.28em] uppercase text-[#878CB4]">
+            <span className="text-[0.65rem] font-semibold tracking-[.28em] uppercase text-[#878CB4]">
               CATEGORY
             </span>
             {/* thin vertical rule */}
@@ -156,7 +182,7 @@ const Gallery: FC = () => {
           </div>
 
           {/* Filtered count — right-aligned, tabular nums */}
-          <span className="text-[10px] font-medium tabular-nums text-[#878CB4]/60 select-none">
+          <span className="text-[0.65rem] font-medium tabular-nums text-[#878CB4]/60 select-none">
             {filteredGallery.length}
             <span className="font-light ml-1 opacity-70">items</span>
           </span>
@@ -286,6 +312,8 @@ const Gallery: FC = () => {
         filteredGallery.length > 0 &&
         selectedIndex !== null && (
           <div
+            ref={lightboxRef}
+            aria-label="Image viewer / 画像ビューア"
             onClick={closeLightbox}
             className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
             role="dialog"

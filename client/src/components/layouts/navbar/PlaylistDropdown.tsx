@@ -107,7 +107,7 @@ const PlaylistDropdown: FC<PlaylistDropdownProps> = ({
                 <i className="ri-skip-forward-mini-fill text-[20px]" />
               </button>
 
-              <span className="ml-auto text-[0.60rem] font-medium tracking-widest
+              <span className="ml-auto text-[0.65rem] font-medium tracking-widest
                               text-cool opacity-40">
                 {songIndex + 1} / {DataSong.length}
               </span>

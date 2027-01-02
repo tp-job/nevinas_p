@@ -278,10 +278,10 @@ const ContactSplit: React.FC = () => {
                     viewport={{ once: true }}
                     className="mb-12"
                 >
-                    <div className="font-[var(--fd)] text-5xl sm:text-6xl lg:text-7xl font-medium tracking-tight leading-none mb-4">
+                    <div className="font-sans text-5xl sm:text-6xl lg:text-7xl font-medium tracking-tight leading-none mb-4">
                         Nocturnal<br />Contact<span className="text-matte-azure">.</span>
                     </div>
-                    <div className="font-[var(--fj)] text-lg text-haze dark:text-cool tracking-widest">
+                    <div className="font-zen text-lg text-haze dark:text-cool tracking-widest">
                         お問い合わせ
                     </div>
                 </motion.div>
@@ -308,7 +308,7 @@ const ContactSplit: React.FC = () => {
 
                     {/* Name */}
                     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-6 border-b border-midnight/10 dark:border-periwinkle/10 pb-2 relative group transition-colors duration-250 focus-within:border-periwinkle-mid dark:focus-within:border-periwinkle">
-                        <label htmlFor="contact-name" className="font-[var(--fm)] text-xs tracking-widest uppercase text-haze dark:text-cool w-24 shrink-0 mt-2 sm:mt-0 group-focus-within:text-haze-deep dark:group-focus-within:text-periwinkle" style={{ transition: 'color 0.2s' }}>
+                        <label htmlFor="contact-name" className="font-sans text-xs tracking-widest uppercase text-haze dark:text-cool w-24 shrink-0 mt-2 sm:mt-0 group-focus-within:text-haze-deep dark:group-focus-within:text-periwinkle" style={{ transition: 'color 0.2s' }}>
                             Name
                         </label>
                         <div className="w-full">
@@ -328,7 +328,7 @@ const ContactSplit: React.FC = () => {
 
                     {/* Email */}
                     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-6 border-b border-midnight/10 dark:border-periwinkle/10 pb-2 relative group transition-colors duration-250 focus-within:border-periwinkle-mid dark:focus-within:border-periwinkle">
-                        <label htmlFor="contact-email" className="font-[var(--fm)] text-xs tracking-widest uppercase text-haze dark:text-cool w-24 shrink-0 mt-2 sm:mt-0 group-focus-within:text-haze-deep dark:group-focus-within:text-periwinkle" style={{ transition: 'color 0.2s' }}>
+                        <label htmlFor="contact-email" className="font-sans text-xs tracking-widest uppercase text-haze dark:text-cool w-24 shrink-0 mt-2 sm:mt-0 group-focus-within:text-haze-deep dark:group-focus-within:text-periwinkle" style={{ transition: 'color 0.2s' }}>
                             Email
                         </label>
                         <div className="w-full">
@@ -351,7 +351,7 @@ const ContactSplit: React.FC = () => {
 
                     {/* Project */}
                     <div className="flex flex-col sm:flex-row items-start gap-2 sm:gap-6 border-b border-midnight/10 dark:border-periwinkle/10 pb-2 relative group transition-colors duration-250 focus-within:border-periwinkle-mid dark:focus-within:border-periwinkle">
-                        <label htmlFor="contact-message" className="font-[var(--fm)] text-xs tracking-widest uppercase text-haze dark:text-cool w-24 shrink-0 mt-3 group-focus-within:text-haze-deep dark:group-focus-within:text-periwinkle" style={{ transition: 'color 0.2s' }}>
+                        <label htmlFor="contact-message" className="font-sans text-xs tracking-widest uppercase text-haze dark:text-cool w-24 shrink-0 mt-3 group-focus-within:text-haze-deep dark:group-focus-within:text-periwinkle" style={{ transition: 'color 0.2s' }}>
                             Project
                         </label>
                         <div className="w-full">
@@ -370,7 +370,7 @@ const ContactSplit: React.FC = () => {
 
                     {/* Deadline */}
                     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-6 border-b border-midnight/10 dark:border-periwinkle/10 pb-2 relative group transition-colors duration-250 focus-within:border-periwinkle-mid dark:focus-within:border-periwinkle">
-                        <label htmlFor="contact-deadline" className="font-[var(--fm)] text-xs tracking-widest uppercase text-haze dark:text-cool w-24 shrink-0 mt-2 sm:mt-0 group-focus-within:text-haze-deep dark:group-focus-within:text-periwinkle" style={{ transition: 'color 0.2s' }}>
+                        <label htmlFor="contact-deadline" className="font-sans text-xs tracking-widest uppercase text-haze dark:text-cool w-24 shrink-0 mt-2 sm:mt-0 group-focus-within:text-haze-deep dark:group-focus-within:text-periwinkle" style={{ transition: 'color 0.2s' }}>
                             Deadline
                         </label>
                         <input
@@ -391,7 +391,7 @@ const ContactSplit: React.FC = () => {
                         <div
                             aria-live="polite"
                             aria-atomic="true"
-                            className="font-[var(--fm)] text-[0.65rem] leading-relaxed text-haze dark:text-cool"
+                            className="font-sans text-[0.65rem] leading-relaxed text-haze dark:text-cool"
                         >
                             <AnimatePresence mode="wait">
                                 {status === 'idle' && (
@@ -486,7 +486,7 @@ const ContactSplit: React.FC = () => {
                             type="submit"
                             disabled={isLocked}
                             aria-disabled={isLocked}
-                            className={`hover:opacity-90 px-8 py-4 rounded-full font-[var(--fm)] text-xs font-medium tracking-widest uppercase transition-all duration-300 whitespace-nowrap disabled:cursor-not-allowed relative overflow-hidden ${submitBtnClass(status)}`}
+                            className={`hover:opacity-90 px-8 py-4 rounded-full font-sans text-xs font-medium tracking-widest uppercase transition-all duration-300 whitespace-nowrap disabled:cursor-not-allowed relative overflow-hidden ${submitBtnClass(status)}`}
                             whileTap={!isLocked ? { scale: 0.97 } : {}}
                             animate={status === 'sending' ? { opacity: [1, 0.7, 1] } : { opacity: 1 }}
                             transition={status === 'sending' ? { duration: 1.2, repeat: Infinity } : { duration: 0.3 }}
@@ -537,11 +537,11 @@ const ContactSplit: React.FC = () => {
                     viewport={{ once: true }}
                     transition={{ delay: 0.3 }}
                 >
-                    <div className="font-[var(--fm)] text-[0.65rem] tracking-[0.28em] uppercase text-haze dark:text-cool mb-12">
+                    <div className="font-sans text-[0.65rem] tracking-[0.28em] uppercase text-haze dark:text-cool mb-12">
                         — Connect with Nevinas
                     </div>
 
-                    <div className="font-[var(--fm)] text-[0.65rem] tracking-[0.22em] uppercase text-haze dark:text-cool mb-4 pt-4 border-t border-midnight/10 dark:border-periwinkle/10">
+                    <div className="font-sans text-[0.65rem] tracking-[0.22em] uppercase text-haze dark:text-cool mb-4 pt-4 border-t border-midnight/10 dark:border-periwinkle/10">
                         Alternatives
                     </div>
 
@@ -552,11 +552,11 @@ const ContactSplit: React.FC = () => {
 
                         const inner = (
                             <>
-                                <span className="font-[var(--fd)] text-xl sm:text-2xl font-light tracking-tight text-haze dark:text-cool group-hover:text-light-text dark:group-hover:text-dark-text transition-colors">
+                                <span className="font-sans text-xl sm:text-2xl font-light tracking-tight text-haze dark:text-cool group-hover:text-light-text dark:group-hover:text-dark-text transition-colors">
                                     {alt.name}
                                 </span>
                                 <span
-                                    className={`font-[var(--fm)] text-[0.65rem] tracking-[0.14em] uppercase transition-colors flex items-center gap-2 ${isCopied
+                                    className={`font-sans text-[0.65rem] tracking-[0.14em] uppercase transition-colors flex items-center gap-2 ${isCopied
                                         ? 'text-success'
                                         : 'text-haze dark:text-cool group-hover:text-haze-deep dark:group-hover:text-periwinkle'
                                         }`}
@@ -615,7 +615,7 @@ const ContactSplit: React.FC = () => {
 
                 {/* Ambient Kanji */}
                 <div
-                    className="absolute -bottom-8 -right-4 font-[var(--fj)] text-[clamp(8rem,18vw,16rem)] font-light leading-none text-dark-text-primary/[0.025] tracking-[-0.05em] select-none pointer-events-none mix-blend-overlay"
+                    className="absolute -bottom-8 -right-4 font-zen text-[clamp(8rem,18vw,16rem)] font-light leading-none text-dark-text-primary/[0.025] tracking-[-0.05em] select-none pointer-events-none mix-blend-overlay"
                     aria-hidden="true"
                 >
                     連絡
