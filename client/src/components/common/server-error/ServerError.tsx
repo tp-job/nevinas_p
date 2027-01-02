@@ -32,7 +32,7 @@ const ServerError: FC = () => {
         }
                 `}
       </style>
-      <div className="bg-background-light dark:bg-background-dark min-h-screen flex flex-col lg:flex-row overflow-hidden font-inter">
+      <div className="bg-light-bg dark:bg-dark-bg min-h-screen flex flex-col lg:flex-row overflow-hidden font-inter">
         {/* Left column */}
         <div className="w-full lg:w-1/2 h-[50vh] lg:h-screen relative bg-gradient-to-b from-red-400 via-red-300 to-orange-500 flex items-center justify-center p-8 overflow-hidden">
           <div className="absolute inset-0 pointer-events-none">
@@ -59,7 +59,7 @@ const ServerError: FC = () => {
           <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]" />
         </div>
         {/* Right column */}
-        <div className="w-full lg:w-1/2 h-auto lg:h-screen bg-background-light dark:bg-background-dark text-light-text-primary dark:text-dark-text-primary p-8 lg:p-20 flex flex-col justify-center relative">
+        <div className="w-full lg:w-1/2 h-auto lg:h-screen bg-light-bg dark:bg-dark-bg text-light-text dark:text-dark-text p-8 lg:p-20 flex flex-col justify-center relative">
           <div className="absolute top-8 left-8 lg:left-20 flex w-full pr-16 justify-between text-xs lg:text-sm text-light-text-secondary dark:text-dark-text-secondary uppercase tracking-widest font-medium">
             <span>SYSTEM ALERT</span>
             <span className="mr-8 lg:mr-24">CODE 500</span>
