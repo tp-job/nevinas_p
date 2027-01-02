@@ -1,15 +1,5 @@
 import { useMemo, type FC } from "react";
 import {
-  AreaChart,
-  Area,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip as RTooltip,
-  ResponsiveContainer,
-  Legend,
-} from "recharts";
-import {
   lighthouseScores,
   coreWebVitals,
   bundleAnalysis,
@@ -19,7 +9,7 @@ import {
 } from "@/data/performance";
 import ScoreRing from "@/components/performance/ScoreRing";
 import StatusBadge from "@/components/performance/StatusBadge";
-import ChartTooltip from "@/components/charts/ChartTooltip";
+import TrendChart from "@/components/charts/TrendChart";
 import PageHeader from "@/components/common/PageHeader";
 import SectionHead from "@/components/common/SectionHead";
 import { useRepos } from "@/context/RepoContext";
@@ -55,15 +45,13 @@ const Performance: FC = () => {
     [c],
   );
 
-  const gridColor = "var(--color-border-primary)";
-  const tickColor = "var(--color-text-secondary)";
   // No card class. Every section on this page used to be a bordered, rounded,
   // filled panel with a 2px gradient strip across its top — the language the
   // Dashboard was rebuilt away from. Sections are separated by their
   // SectionHead rule and by whitespace now, so the two pages read as one site.
   const sectionCls = "mb-12";
 
-  // Repo sizes are optional — section is hidden if the fetch fails.
+  // The one live data set on this page; the rest is example data.
   const { repos: allRepos, loading: loadingGH } = useRepos();
   const repos = useMemo(
     () => allRepos.slice().sort((a, b) => b.size - a.size),
@@ -83,19 +71,46 @@ const Performance: FC = () => {
         jp="パフォーマンス"
       />
 
+      <p
+        role="note"
+        className="mb-8 flex items-start gap-2 rounded-xl border border-light-border dark:border-dark-border bg-light-surface-2 dark:bg-dark-surface p-4 text-sm text-light-text dark:text-dark-text"
+      >
+        <i aria-hidden="true" className="ri-information-line" />
+        <span>
+          Only Repository Sizes is live data. Every other figure on this page is
+          example data, not a measurement of this site.
+        </span>
+      </p>
+
       {/* ========== GitHub Repo Sizes ========== */}
-      {!loadingGH && repos.length > 0 && (
-        <div className={sectionCls}>
+      {/* Always rendered: inserting it after the fetch pushed the whole page
+          down. The placeholder rows are the height of the real ones. */}
+      <div className={sectionCls}>
           <SectionHead
             title="Repository Sizes"
             subtitle="Storage usage across GitHub repositories"
             meta={
+              repos.length > 0 && (
               <span className="text-xs tabular-nums text-light-text-tertiary dark:text-dark-text-muted">
                 {formatSize(totalSize)} across {repos.length} repositories
               </span>
+              )
             }
           />
-          <div className="space-y-3">
+          <div className="min-h-[244px] space-y-3">
+            {loadingGH &&
+              repos.length === 0 &&
+              Array.from({ length: 8 }, (_, i) => (
+                <div
+                  key={i}
+                  className="h-5 animate-pulse rounded bg-light-surface-2 dark:bg-dark-surface"
+                />
+              ))}
+            {!loadingGH && repos.length === 0 && (
+              <p className="text-sm text-light-text-secondary dark:text-dark-text-secondary">
+                Repository data is unavailable right now.
+              </p>
+            )}
             {repos.slice(0, 8).map((repo) => {
               const pct = Math.max(
                 (repo.size / (repos[0]?.size || 1)) * 100,
@@ -122,14 +137,13 @@ const Performance: FC = () => {
               );
             })}
           </div>
-        </div>
-      )}
+      </div>
 
       {/* ========== Lighthouse Scores ========== */}
       <div className={sectionCls}>
         <SectionHead
           title="Lighthouse Scores"
-          subtitle="Google Lighthouse audit results for nevinas_ka_i"
+          subtitle="Example scores"
         />
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 justify-items-center">
           {lighthouseScores.map((s) => (
@@ -142,7 +156,7 @@ const Performance: FC = () => {
       <div className={sectionCls}>
         <SectionHead
           title="Core Web Vitals"
-          subtitle="Real user experience metrics"
+          subtitle="Example values"
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {coreWebVitals.map((v) => (
@@ -182,96 +196,28 @@ const Performance: FC = () => {
       <div className={sectionCls}>
         <SectionHead
           title="Performance Trend"
-          subtitle="Lighthouse scores over time"
+          subtitle="Example trend"
         />
-        <div className="h-[300px]">
-          <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={performanceHistory}>
-              <defs>
-                {[
-                  { id: "pPerf", c: TH.green },
-                  { id: "pAcc", c: TH.azure },
-                  { id: "pBP", c: TH.orchid },
-                  { id: "pSEO", c: TH.yellow },
-                ].map((g) => (
-                  <linearGradient
-                    key={g.id}
-                    id={g.id}
-                    x1="0"
-                    y1="0"
-                    x2="0"
-                    y2="1"
-                  >
-                    <stop offset="0%" stopColor={g.c} stopOpacity={0.25} />
-                    <stop offset="100%" stopColor={g.c} stopOpacity={0} />
-                  </linearGradient>
-                ))}
-              </defs>
-              <CartesianGrid
-                strokeDasharray="3 3"
-                stroke={gridColor}
-                vertical={false}
-              />
-              <XAxis
-                dataKey="month"
-                axisLine={false}
-                tickLine={false}
-                tick={{ fill: tickColor, fontSize: 12 }}
-              />
-              <YAxis
-                domain={[70, 100]}
-                axisLine={false}
-                tickLine={false}
-                tick={{ fill: tickColor, fontSize: 12 }}
-              />
-              <RTooltip content={<ChartTooltip />} />
-              <Legend wrapperStyle={{ fontSize: 11, color: tickColor }} />
-              <Area
-                type="monotone"
-                dataKey="performance"
-                name="Performance"
-                stroke={TH.green}
-                fill="url(#pPerf)"
-                strokeWidth={2.5}
-                dot={{ r: 3, fill: TH.green, strokeWidth: 0 }}
-              />
-              <Area
-                type="monotone"
-                dataKey="accessibility"
-                name="Accessibility"
-                stroke={TH.azure}
-                fill="url(#pAcc)"
-                strokeWidth={2.5}
-                dot={{ r: 3, fill: TH.azure, strokeWidth: 0 }}
-              />
-              <Area
-                type="monotone"
-                dataKey="bestPractices"
-                name="Best Practices"
-                stroke={TH.orchid}
-                fill="url(#pBP)"
-                strokeWidth={2.5}
-                dot={{ r: 3, fill: TH.orchid, strokeWidth: 0 }}
-              />
-              <Area
-                type="monotone"
-                dataKey="seo"
-                name="SEO"
-                stroke={TH.yellow}
-                fill="url(#pSEO)"
-                strokeWidth={2.5}
-                dot={{ r: 3, fill: TH.yellow, strokeWidth: 0 }}
-              />
-            </AreaChart>
-          </ResponsiveContainer>
-        </div>
+        <TrendChart
+          data={performanceHistory}
+          xKey="month"
+          min={70}
+          max={100}
+          ariaLabel={`Example Lighthouse scores from ${performanceHistory[0].month} to ${performanceHistory[performanceHistory.length - 1].month}, all four categories rising`}
+          series={[
+            { key: "performance", label: "Performance", color: TH.green },
+            { key: "accessibility", label: "Accessibility", color: TH.azure },
+            { key: "bestPractices", label: "Best Practices", color: TH.orchid },
+            { key: "seo", label: "SEO", color: TH.yellow },
+          ]}
+        />
       </div>
 
       {/* ========== Bundle Analysis ========== */}
       <div className={sectionCls}>
         <SectionHead
           title="Bundle Analysis"
-          subtitle="Build output comparison across projects"
+          subtitle="Example build figures"
         />
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
@@ -335,7 +281,7 @@ const Performance: FC = () => {
       <div className={sectionCls}>
         <SectionHead
           title="API Response Times"
-          subtitle="Average latency per endpoint"
+          subtitle="Example latencies per endpoint"
         />
         <div className="space-y-3">
           {apiResponseTimes.map((api) => {
@@ -390,7 +336,7 @@ const Performance: FC = () => {
           itself. */}
       <SectionHead
         title="Code Quality"
-        subtitle="Static analysis of this repository"
+        subtitle="Example figures"
       />
       <div className="mb-12 grid grid-cols-2 gap-x-8 gap-y-6 lg:grid-cols-4">
         {/* TypeScript */}
