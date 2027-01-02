@@ -8,7 +8,7 @@
 // MUI X-Charts and nodemon. None of those are dependencies of this project:
 // there is no database (the store is JSON files), no auth of any kind, and the
 // server's dev script runs ts-node-dev. Meanwhile the genuinely notable parts
-// of the stack — three.js, @xyflow/react, Zod, Helmet — were undocumented.
+// of the stack — three.js, @xyflow/react, Helmet — were undocumented.
 export const architecture = {
   frontend: {
     framework: "React 19 + TypeScript",
@@ -16,7 +16,7 @@ export const architecture = {
     buildTool: "Vite 7 (SWC)",
     routing: "React Router DOM 7",
     animation: "Framer Motion 12",
-    charts: "Recharts",
+    charts: "Plain SVG (no chart library)",
     graph: "@xyflow/react",
     threeD: "three.js (raw WebGL, guarded)",
     markdown: "react-markdown",
@@ -26,7 +26,6 @@ export const architecture = {
     runtime: "Node.js",
     framework: "Express 5",
     dataStore: "JSON files — no database",
-    validation: "Zod 4",
     security: "Helmet + CORS",
     uploads: "Multer",
     scheduling: "node-cron",
@@ -54,7 +53,7 @@ export const folderStructure = `nevinas_ka_i/
 │   ├── src/
 │   │   ├── components/       # Feature-organised UI
 │   │   │   ├── card/         # Blog, Repo, Project, Tool, TechStack cards
-│   │   │   ├── charts/       # Recharts wrappers
+│   │   │   ├── charts/       # SVG charts and scales
 │   │   │   ├── common/       # AsyncBoundary, loading, error pages
 │   │   │   ├── dashboard/    # Dashboard sections
 │   │   │   ├── docs/         # This page's building blocks
@@ -80,9 +79,8 @@ export const folderStructure = `nevinas_ka_i/
 ├── server/
 │   ├── src/
 │   │   ├── data/             # *.json — the actual data store
-│   │   ├── middleware/       # Zod validation
+│   │   ├── middleware/       # Admin token check
 │   │   ├── routes/           # github, blogs, gallery, projects
-│   │   ├── schemas/          # Zod schemas
 │   │   ├── services/         # File manager
 │   │   ├── sync/             # GitHub + gallery sync jobs
 │   │   ├── utils/            # Response helpers, asyncHandler

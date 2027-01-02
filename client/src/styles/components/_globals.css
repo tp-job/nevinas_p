@@ -68,26 +68,4 @@
       -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
   }
-
-  /* Shared glass utility for premium minimalist surfaces. */
-  .glass-panel {
-      background: var(--color-glass-bg);
-      border: 1px solid var(--color-glass-border);
-      backdrop-filter: blur(var(--color-glass-blur)) saturate(var(--color-glass-saturate));
-      -webkit-backdrop-filter: blur(var(--color-glass-blur)) saturate(var(--color-glass-saturate));
-      box-shadow: var(--color-glass-shadow);
-  }
-
-  .glass-panel:hover {
-      background: var(--color-glass-bg-elevated);
-      box-shadow: var(--color-glass-shadow-hover);
-  }
-
-  .glass-panel-strong {
-      background: var(--color-glass-bg-elevated);
-      border: 1px solid var(--color-glass-border-strong);
-      backdrop-filter: blur(var(--color-glass-blur-strong)) saturate(var(--color-glass-saturate));
-      -webkit-backdrop-filter: blur(var(--color-glass-blur-strong)) saturate(var(--color-glass-saturate));
-      box-shadow: var(--color-glass-shadow-hover);
-  }
 }
