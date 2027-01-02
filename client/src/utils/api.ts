@@ -357,11 +357,11 @@ export const githubApi = {
 };
 
 // ----------------------------
-// Existing APIs (MongoDB)
+// Content APIs (JSON files on the server)
 // ----------------------------
 
 export interface BlogData {
-  _id: string;
+  id: string;
   title: string;
   excerpt: string;
   content: string;

@@ -20,7 +20,7 @@ const BlogPage: FC = () => {
   const posts: BlogPost[] = useMemo(
     () =>
       (data ?? []).map((blog) => ({
-        id: blog._id,
+        id: blog.id,
         title: blog.title,
         excerpt: blog.excerpt,
         content: blog.content,
