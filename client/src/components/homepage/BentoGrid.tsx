@@ -95,7 +95,7 @@ const BentoGrid: React.FC = () => {
         <AnimatedCard style={{ opacity: c2_opacity, y: c2_y }} className="bc bc--2" delay={0.1}>
             <div className="text-[11px] text-[var(--color-text-secondary)] uppercase tracking-widest mb-1">Identity</div>
             <div className="text-xl font-medium tracking-tight mb-2 text-[var(--color-text-primary)]">About Nevinas</div>
-            <div className="font-[var(--fj)] text-lg mb-1 text-[var(--color-text-primary)]">ネヴィナス</div>
+            <div className="font-zen text-lg mb-1 text-[var(--color-text-primary)]">ネヴィナス</div>
             <div className="text-xs text-[var(--color-text-secondary)] mt-1">異世界 — Isekai</div>
         </AnimatedCard>
 
@@ -131,18 +131,18 @@ const BentoGrid: React.FC = () => {
         <AnimatedCard style={{ opacity: c5_opacity, y: c5_y }} className="bc bc--5" delay={0.2}>
             <div className="text-[11px] text-[var(--color-text-secondary)] uppercase tracking-widest mb-1">Typography</div>
             <div className="text-[0.92rem] font-medium tracking-tight mb-2 text-[var(--color-text-primary)]">Safe natural kerning when splitting</div>
-            <div className="text-[2.2rem] font-light text-[var(--color-matte-royal)] tracking-[-0.03em] leading-none mt-2">Tu</div>
+            <div className="text-[2.2rem] font-light text-haze dark:text-cool tracking-[-0.03em] leading-none mt-2">Tu</div>
         </AnimatedCard>
 
-        <AnimatedCard style={{ opacity: c6_opacity, y: c6_y }} className="bc bc--6 dark relative overflow-hidden">
+        <AnimatedCard style={{ opacity: c6_opacity, y: c6_y }} className="bc bc--6 navy relative overflow-hidden">
             <div 
               className="absolute right-[-10%] bottom-[-10%] w-[100px] h-[100px] opacity-[0.15] pointer-events-none select-none z-0 bg-contain bg-no-repeat"
               style={{ backgroundImage: `url(${aiSolution})` }}
             />
             <div className="relative z-10">
-              <div className="text-[11px] text-white/40 uppercase tracking-widest mb-1">Performance</div>
+              <div className="text-[11px] text-white/70 uppercase tracking-widest mb-1">Performance</div>
               <div className="text-xl font-medium tracking-tight mb-2 text-white">Ultra<br/>Optimized</div>
-              <div className="mt-2 text-white/30">
+              <div className="mt-2 text-white/50">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1">
                   <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
                 </svg>
@@ -151,10 +151,10 @@ const BentoGrid: React.FC = () => {
         </AnimatedCard>
 
         <AnimatedCard style={{ opacity: c7_opacity, y: c7_y }} className="bc bc--7 navy" delay={0.1}>
-            <div className="text-[11px] text-white/40 uppercase tracking-widest mb-1">Projects</div>
+            <div className="text-[11px] text-white/70 uppercase tracking-widest mb-1">Projects</div>
             <div className="text-xl font-medium tracking-tight mb-3">Smart Learning Hub</div>
             <div className="mt-2 p-2 bg-[var(--color-matte-azure)]/10 rounded-md border border-[var(--color-matte-azure)]/20">
-              <div className="text-[11px] text-white/40 uppercase tracking-[0.12em]">LMS SYSTEM</div>
+              <div className="text-[11px] text-white/70 uppercase tracking-[0.12em]">LMS SYSTEM</div>
               <div className="text-[0.85rem] text-white/70 font-light mt-1">Project Alpha</div>
             </div>
         </AnimatedCard>

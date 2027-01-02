@@ -405,7 +405,7 @@ const Navbar: FC<NavbarProps> = ({
             <div className="flex items-center gap-2.5">
               <button
                 onClick={toggleTheme}
-                className={`w-8 h-8 ${iconBtnCls}`}
+                className={`w-11 h-11 ${iconBtnCls}`}
                 aria-label="Toggle theme"
               >
                 <i className="text-[15px] ri-moon-line dark:hidden" />
@@ -413,7 +413,7 @@ const Navbar: FC<NavbarProps> = ({
               </button>
               <button
                 onClick={() => setIsMenuOpen(true)}
-                className={`w-8 h-8 ${iconBtnCls}`}
+                className={`w-11 h-11 ${iconBtnCls}`}
                 aria-label="Open navigation menu"
               >
                 <i className="text-[20px] ri-menu-3-line" />

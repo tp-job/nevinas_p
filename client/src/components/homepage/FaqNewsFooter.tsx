@@ -27,7 +27,7 @@ const FaqNewsFooter: React.FC = () => {
           0.5rem label wrapped. 2 across on phones, 4 from sm up. */}
       <div className="grid grid-cols-2 sm:grid-cols-4 border-b border-midnight/10 dark:border-periwinkle/10">
         {[1, 2, 3, 4].map((i) => (
-          <div key={i} className="px-4 py-2 border-r border-midnight/10 dark:border-periwinkle/10 last:border-r-0 flex items-center gap-2 font-[var(--fm)] text-[11px] tracking-[0.2em] uppercase text-light-text-secondary dark:text-dark-text-secondary">
+          <div key={i} className="px-4 py-2 border-r border-midnight/10 dark:border-periwinkle/10 last:border-r-0 flex items-center gap-2 font-sans text-[11px] tracking-[0.2em] uppercase text-light-text-secondary dark:text-dark-text-secondary">
             <div className="w-1.5 h-1.5 rounded-full bg-matte-royal" />
             B0{i} ↑
           </div>
@@ -37,7 +37,7 @@ const FaqNewsFooter: React.FC = () => {
       {/* HERO ROW */}
       <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr_1.7fr_1fr] border-b border-midnight/10 dark:border-periwinkle/10 min-h-[105px]">
         <div className="p-6 md:p-8 border-b md:border-b-0 md:border-r border-midnight/10 dark:border-periwinkle/10 flex items-center">
-          <div className="font-[var(--fd)] text-4xl sm:text-5xl font-medium tracking-tight">FAQ</div>
+          <div className="font-sans text-4xl sm:text-5xl font-medium tracking-tight">FAQ</div>
         </div>
         <div className="p-6 border-b md:border-b-0 md:border-r border-light-border dark:border-dark-border flex items-center justify-center bg-light-surface dark:bg-dark-surface">
           <div className="relative w-12 h-12 rounded-full border-[3px] border-light-border dark:border-dark-border flex items-center justify-center">
@@ -47,15 +47,15 @@ const FaqNewsFooter: React.FC = () => {
           </div>
         </div>
         <div className="p-6 md:p-8 border-b md:border-b-0 md:border-r border-midnight/10 dark:border-periwinkle/10 flex flex-col justify-center">
-          <div className="font-[var(--fm)] text-sm font-semibold mb-1 flex items-center gap-1.5">
+          <div className="font-sans text-sm font-semibold mb-1 flex items-center gap-1.5">
             <span className="text-matte-royal">•</span> Most Common Questions
           </div>
-          <div className="font-[var(--fm)] text-xs text-light-text-secondary dark:text-dark-text-secondary leading-relaxed max-w-sm">
+          <div className="font-sans text-xs text-light-text-secondary dark:text-dark-text-secondary leading-relaxed max-w-sm">
             No worries, here you can find all<br/>the answers you need.
           </div>
         </div>
         <div className="p-6 flex items-center justify-center md:justify-end bg-light-surface dark:bg-dark-surface">
-          <div className="font-[var(--fj)] text-2xl text-light-text-muted/40 dark:text-dark-text-muted/40 tracking-widest">問答</div>
+          <div aria-hidden="true" className="font-zen text-2xl text-light-text-muted/40 dark:text-dark-text-muted/40 tracking-widest">問答</div>
         </div>
       </div>
 
@@ -79,7 +79,7 @@ const FaqNewsFooter: React.FC = () => {
               }}
             >
               <div className="flex items-center justify-between p-4 md:p-6 gap-4">
-                <span className="font-[var(--fm)] text-[0.7rem] sm:text-sm tracking-wide">{item.q}</span>
+                <span className="font-sans text-[0.7rem] sm:text-sm tracking-wide">{item.q}</span>
                 <span 
                   className={`w-6 h-6 rounded-full border-[1.5px] shrink-0 flex items-center justify-center text-lg transition-all duration-300 ${isOpen ? 'rotate-45 bg-matte-royal border-matte-royal text-dark-text-primary' : 'border-light-border dark:border-dark-border text-light-text dark:text-dark-text hover:bg-cool-pale dark:hover:bg-midnight'}`}
                 >
@@ -95,7 +95,7 @@ const FaqNewsFooter: React.FC = () => {
                     transition={{ duration: 0.3 }}
                     className="px-4 md:px-6 pb-4"
                   >
-                    <div className="font-[var(--fm)] text-[0.65rem] sm:text-xs text-light-text-secondary dark:text-dark-text-secondary leading-[1.75] max-w-3xl">
+                    <div className="font-sans text-[0.65rem] sm:text-xs text-light-text-secondary dark:text-dark-text-secondary leading-[1.75] max-w-3xl">
                       {item.a}
                     </div>
                   </motion.div>
@@ -109,7 +109,7 @@ const FaqNewsFooter: React.FC = () => {
       {/* LATEST NEWS */}
       <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.35fr_1fr_1fr] border-b border-midnight/10 dark:border-periwinkle/10">
         <div className="p-6 md:p-8 border-b lg:border-b-0 lg:border-r border-midnight/10 dark:border-periwinkle/10 flex flex-col justify-between">
-          <div className="font-[var(--fd)] text-3xl sm:text-4xl font-medium tracking-tight uppercase leading-none">
+          <div className="font-sans text-3xl sm:text-4xl font-medium tracking-tight uppercase leading-none">
             Latest<br/>News<sup className="text-[0.28em] font-normal text-light-text-muted dark:text-dark-text-muted tracking-[0.06em] ml-1">NEW</sup>
           </div>
           <button className="w-8 h-8 rounded-full border-[1.5px] border-light-border dark:border-dark-border flex items-center justify-center text-sm hover:bg-matte-royal hover:border-matte-royal hover:text-dark-text-primary transition-colors mt-4">
@@ -126,11 +126,11 @@ const FaqNewsFooter: React.FC = () => {
         <div className="p-5 md:p-6 border-b lg:border-b-0 lg:border-r border-midnight/10 dark:border-periwinkle/10 flex flex-col gap-2 hover:bg-light-surface-2 transition-colors cursor-pointer group">
           <div className="w-full h-16 rounded-md overflow-hidden relative shrink-0 bg-gradient-to-br from-light-bg to-matte-midnight dark:from-dark-bg dark:to-midnight-deep">
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_60%_40%,theme(--color-matte-azure/.6),transparent_65%),radial-gradient(ellipse_at_20%_70%,theme(--color-velvet-orchid/.4),transparent_60%)]" />
-            <div className="absolute top-1 left-1.5 font-[var(--fm)] text-[11px] tracking-[0.1em] uppercase text-dark-text-primary/50 bg-charcoal/30 px-1.5 py-0.5 rounded-sm">PROJECT · LMS</div>
+            <div className="absolute top-1 left-1.5 font-sans text-[11px] tracking-[0.1em] uppercase text-dark-text-primary/50 bg-charcoal/30 px-1.5 py-0.5 rounded-sm">PROJECT · LMS</div>
             <div className="absolute bottom-1 right-1.5 text-sm opacity-20 text-dark-text-primary group-hover:scale-125 transition-transform">◈</div>
           </div>
-          <div className="font-[var(--fm)] text-[0.7rem] sm:text-xs leading-relaxed mt-1">Smart Learning Hub — Building a full LMS with React &amp; Flask</div>
-          <div className="flex justify-between font-[var(--fm)] text-[11px] text-light-text-muted dark:text-dark-text-muted tracking-wider mt-auto pt-2">
+          <div className="font-sans text-[0.7rem] sm:text-xs leading-relaxed mt-1">Smart Learning Hub — Building a full LMS with React &amp; Flask</div>
+          <div className="flex justify-between font-sans text-[11px] text-light-text-muted dark:text-dark-text-muted tracking-wider mt-auto pt-2">
             <span>Weekly</span>
             <span>May 2026</span>
           </div>
@@ -140,11 +140,11 @@ const FaqNewsFooter: React.FC = () => {
         <div className="p-5 md:p-6 flex flex-col gap-2 hover:bg-light-surface-2 transition-colors cursor-pointer group">
           <div className="w-full h-16 rounded-md overflow-hidden relative shrink-0 bg-gradient-to-br from-light-bg to-matte-midnight dark:from-dark-bg dark:to-midnight-deep">
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_40%_50%,theme(--color-velvet-flamingo/.35),transparent_60%),radial-gradient(ellipse_at_80%_30%,theme(--color-matte-royal/.5),transparent_55%)]" />
-            <div className="absolute top-1 left-1.5 font-[var(--fm)] text-[11px] tracking-[0.1em] uppercase text-dark-text-primary/50 bg-charcoal/30 px-1.5 py-0.5 rounded-sm">PROJECT · 3D</div>
+            <div className="absolute top-1 left-1.5 font-sans text-[11px] tracking-[0.1em] uppercase text-dark-text-primary/50 bg-charcoal/30 px-1.5 py-0.5 rounded-sm">PROJECT · 3D</div>
             <div className="absolute bottom-1 right-1.5 text-sm opacity-20 text-dark-text-primary group-hover:scale-125 transition-transform">✦</div>
           </div>
-          <div className="font-[var(--fm)] text-[0.7rem] sm:text-xs leading-relaxed mt-1">3D Interactive Web — Three.js gyroscope &amp; scroll-driven experiences</div>
-          <div className="flex justify-between font-[var(--fm)] text-[11px] text-light-text-muted dark:text-dark-text-muted tracking-wider mt-auto pt-2">
+          <div className="font-sans text-[0.7rem] sm:text-xs leading-relaxed mt-1">3D Interactive Web — Three.js gyroscope &amp; scroll-driven experiences</div>
+          <div className="flex justify-between font-sans text-[11px] text-light-text-muted dark:text-dark-text-muted tracking-wider mt-auto pt-2">
             <span>Weekly</span>
             <span>Apr 2026</span>
           </div>
@@ -162,7 +162,7 @@ const FaqNewsFooter: React.FC = () => {
           the page ended by restating its own menu. */}
 
       {/* COPYRIGHT */}
-      <div className="flex flex-col sm:flex-row justify-between items-center px-4 md:px-6 py-3 border-b border-midnight/5 dark:border-periwinkle/5 font-[var(--fm)] text-[11px] tracking-[0.12em] text-light-text-muted dark:text-dark-text-muted uppercase gap-2">
+      <div className="flex flex-col sm:flex-row justify-between items-center px-4 md:px-6 py-3 border-b border-midnight/5 dark:border-periwinkle/5 font-sans text-[11px] tracking-[0.12em] text-light-text-muted dark:text-dark-text-muted uppercase gap-2">
         <span>© 2026 · All rights reserved by Nevinas</span>
         <span className="text-light-text-tertiary dark:text-dark-text-tertiary">異世界 出身 · Isekai</span>
       </div>
@@ -176,9 +176,9 @@ const FaqNewsFooter: React.FC = () => {
         <div className="absolute bottom-0 right-6 w-3 h-3 border-b-2 border-r-2 border-matte-royal hidden sm:block" />
         
         <div 
-          className="font-[var(--fd)] font-semibold tracking-[-0.06em] leading-[0.88] uppercase text-light-text dark:text-dark-text text-[clamp(4.5rem,14vw,13rem)]"
+          className="font-sans font-semibold tracking-[-0.06em] leading-[0.88] uppercase text-light-text dark:text-dark-text text-[clamp(4.5rem,14vw,13rem)]"
         >
-          ネヴィ<span className="text-matte-royal">ナス</span>
+          ネヴィ<span className="text-haze dark:text-cool">ナス</span>
         </div>
       </div>
 

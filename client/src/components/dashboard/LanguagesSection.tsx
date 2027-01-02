@@ -62,7 +62,7 @@ const LanguagesSection: FC<LanguagesSectionProps> = ({
           <span className="text-2xl font-medium text-light-text dark:text-dark-text">
             {repoCount}
           </span>
-          <span className="text-[10px] text-light-text-secondary dark:text-dark-text-secondary uppercase tracking-wider">
+          <span className="text-[0.65rem] text-light-text-secondary dark:text-dark-text-secondary uppercase tracking-wider">
             Repos
           </span>
         </div>

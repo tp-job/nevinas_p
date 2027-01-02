@@ -131,7 +131,7 @@
 /* ── Uses var(--font-mono) scoped above ── */
 .num {
   font-family: var(--font-mono);
-  font-size: .62rem;
+  font-size: 0.65rem;
   color: var(--slide-fg-3);
   letter-spacing: .06em;
 }

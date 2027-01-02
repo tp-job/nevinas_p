@@ -132,19 +132,19 @@ const Testimonials: React.FC = () => {
         {/* Controls row */}
         <div className="flex items-center justify-between mb-10">
           <button
-            className={`${styles.neuBtn} text-xs font-medium tracking-[0.16em] uppercase text-haze dark:text-cool py-2.5 px-5`}
+            className={`${styles.neuBtn} text-xs font-medium tracking-[0.16em] uppercase text-haze dark:text-periwinkle py-2.5 px-5`}
             onClick={() => handleNav(-1)}
             aria-label="Previous testimonial"
           >
             PREV
           </button>
 
-          <span className="text-[13px] font-medium tracking-[0.08em] text-cool dark:text-haze-light">
+          <span className="text-[13px] font-medium tracking-[0.08em] text-haze dark:text-cool">
             {pad(current + 1)} / {pad(TESTIMONIALS.length)}
           </span>
 
           <button
-            className={`${styles.neuBtn} text-xs font-medium tracking-[0.16em] uppercase text-haze dark:text-cool py-2.5 px-5`}
+            className={`${styles.neuBtn} text-xs font-medium tracking-[0.16em] uppercase text-haze dark:text-periwinkle py-2.5 px-5`}
             onClick={() => handleNav(1)}
             aria-label="Next testimonial"
           >
@@ -170,7 +170,7 @@ const Testimonials: React.FC = () => {
           </p>
 
           {/* Close quote (rotated) */}
-          <div className="text-5xl font-light text-haze dark:text-cool leading-none mb-8 rotate-180 inline-block">
+          <div className="text-5xl font-light text-haze dark:text-cool leading-none mb-8 rotate-180">
             "
           </div>
 
@@ -192,7 +192,7 @@ const Testimonials: React.FC = () => {
 
         {/* Source row */}
         <div className="flex items-center justify-end gap-3 mt-8 pt-6 border-t border-cool-pale dark:border-haze-deep">
-          <span className="text-[10px] font-medium tracking-[0.16em] uppercase text-cool dark:text-haze-light">
+          <span className="text-[0.65rem] font-medium tracking-[0.16em] uppercase text-cool dark:text-haze-light">
             Source
           </span>
           <span className="text-[22px] font-medium text-haze dark:text-cool">{t.source}</span>

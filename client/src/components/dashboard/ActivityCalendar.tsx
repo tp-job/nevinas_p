@@ -170,7 +170,7 @@ const ActivityCalendar: FC<{ events: GitHubEvent[] }> = ({ events }) => {
               {WEEKDAYS.map((d, i) => (
                 <span
                   key={d}
-                  className="h-[18px] text-[10px] leading-[18px] text-light-text-tertiary dark:text-dark-text-muted"
+                  className="h-[18px] text-[0.65rem] leading-[18px] text-light-text-tertiary dark:text-dark-text-muted"
                 >
                   {i % 2 === 0 ? d : ""}
                 </span>
