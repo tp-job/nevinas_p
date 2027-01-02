@@ -185,6 +185,8 @@ const HomePage: FC = () => {
       <main
         ref={scrollRef}
         id="homepage-scroll"
+        // Focusable so the skip link moves focus here and the arrow keys scroll.
+        tabIndex={-1}
         className="relative z-[var(--homepage-z-sticky)] h-svh w-full overflow-y-auto overflow-x-hidden scroll-smooth" 
         style={{ scrollSnapType: 'y mandatory', WebkitFontSmoothing: 'antialiased', MozOsxFontSmoothing: 'grayscale' }}
       >
@@ -209,7 +211,9 @@ const HomePage: FC = () => {
           <LiquidEtherBackdrop active={etherSlideSet.has(activeSlide)} />
 
           {slidesList.map((slide, i) => (
-            <div key={`slide-${i}`} className="pointer-events-auto absolute inset-0 w-full h-full">
+            // The slides are stacked, so the hidden ones are still "on screen"
+            // to the browser. inert keeps Tab and key handlers out of them.
+            <div key={`slide-${i}`} inert={i !== activeSlide} className="pointer-events-auto absolute inset-0 w-full h-full">
               <SlideWrapper
                 slideIndex={i}
                 variant={slide.variant}

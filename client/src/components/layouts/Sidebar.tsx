@@ -288,6 +288,7 @@ const Sidebar: FC = () => {
       {/* Mobile Sidebar Overlay */}
       {/* ======================== */}
       <div
+        inert={!isOpenMobile}
         className={`lg:hidden fixed inset-0 z-50 transition-opacity duration-300 ${isOpenMobile ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}`}
       >
         {/* backdrop */}

@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { DataSong } from "@/data/homeData";
 import { getSongArtist, getSongTitle } from "./constants";
 
@@ -12,30 +12,43 @@ export function useMusicPlayer() {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  const playMusic = () => { audioRef.current?.play(); setIsPlaying(true); };
-  const pauseMusic = () => { audioRef.current?.pause(); setIsPlaying(false); };
+  /** Set when a track change should start the new track. */
+  const playNextRef = useRef(false);
+
+  // The button follows the element: Navbar sets isPlaying from onPlay/onPause,
+  // and a rejected play() is corrected here.
+  const playMusic = useCallback(() => {
+    const audio = audioRef.current;
+    audio?.play()?.catch(() => setIsPlaying(!audio.paused));
+  }, []);
+  const pauseMusic = () => { audioRef.current?.pause(); };
+
+  // play() has to run after React has given the element its new src. It also
+  // starts the download, which preload="none" otherwise never would.
+  useEffect(() => {
+    if (!playNextRef.current) return;
+    playNextRef.current = false;
+    playMusic();
+  }, [songIndex, playMusic]);
 
   const changeSong = (index: number) => {
     if (index === songIndex) {
       if (!isPlaying) playMusic();
       return;
     }
+    playNextRef.current = true;
     setSongIndex(index);
-    setIsPlaying(true);
-    setTimeout(() => {
-      audioRef.current?.play().catch(() => {/* autoplay blocked */ });
-    }, 50);
   };
 
   const nextSong = useCallback(() => {
+    playNextRef.current = true;
     setSongIndex((p) => (p + 1) % DataSong.length);
-    setIsPlaying(true);
   }, []);
 
   // [FIX] — added prevSong (was inline lambda in original, now consistent callback)
   const prevSong = useCallback(() => {
+    playNextRef.current = true;
     setSongIndex((p) => (p - 1 + DataSong.length) % DataSong.length);
-    setIsPlaying(true);
   }, []);
 
   const currentTitle = getSongTitle(DataSong[songIndex].title);
