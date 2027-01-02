@@ -3,6 +3,8 @@ import ServerError from "@/components/common/server-error/ServerError";
 
 interface Props {
   children: ReactNode;
+  /** A new value clears a caught error, e.g. the router's location key. */
+  resetKey?: string;
 }
 
 interface State {
@@ -19,6 +21,12 @@ class ErrorBoundary extends Component<Props, State> {
   componentDidCatch(error: Error, info: ErrorInfo) {
     // ส่ง error ไปยัง monitoring service ได้ที่นี่ (Sentry, Datadog ฯลฯ)
     console.error("[ErrorBoundary] Uncaught error:", error, info.componentStack);
+  }
+
+  componentDidUpdate(prev: Props) {
+    if (this.state.hasError && prev.resetKey !== this.props.resetKey) {
+      this.setState({ hasError: false });
+    }
   }
 
   render() {
