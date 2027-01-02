@@ -4,9 +4,10 @@ import "./index.css";
 import App from "./App.tsx";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { ProfileProvider } from "@/context/ProfileContext";
+import { readStorage } from "@/utils/storage";
 
 const root = document.documentElement;
-const savedTheme = localStorage.getItem("theme");
+const savedTheme = readStorage("theme");
 const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 const initialTheme = savedTheme === "dark" || savedTheme === "light"
   ? savedTheme

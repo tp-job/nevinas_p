@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import { Suspense, useEffect, lazy } from "react";
 import type { FC } from "react";
 
@@ -10,7 +10,7 @@ import ToastViewport from "@/components/ui/Toast";
 // http error dispatch — apiFetch reports 5xx here so error pages can render
 import { registerErrorHandler } from "@/utils/api";
 // error boundary
-import ErrorBoundary from "@/components/common/server-error/ErrorBoundary";
+import RouteErrorBoundary from "@/components/common/server-error/RouteErrorBoundary";
 
 // pages
 const HomePage = lazy(() => import("@/pages/HomePage"));
@@ -61,6 +61,10 @@ const AppRoutesInner: FC = () => {
   useEffect(() => {
     registerErrorHandler(setError);
   }, [setError]);
+
+  // The error belongs to the page that failed, so leaving that page drops it.
+  const { key } = useLocation();
+  useEffect(() => clearError(), [key, clearError]);
 
   // ─── Global HTTP error overlay ─────────────────────────────────
   // ถ้ามี errorCode → render error page แทน routes ทันที
@@ -150,10 +154,10 @@ const AppRoutesInner: FC = () => {
 const AppRoutes: FC = () => (
   <Router>
     <ErrorProvider>
-      {/* Outside ErrorBoundary so notifications survive a boundary reset, and
+      {/* Outside RouteErrorBoundary so notifications survive a boundary reset, and
           above the routes so any page's useFetch can reach it. */}
       <NotificationProvider>
-        <ErrorBoundary>
+        <RouteErrorBoundary>
           {/* The full Neo-Tokyo HUD, on cold boot AND route transitions.
               The WebGL hazard that once made this dangerous is handled at the
               source rather than by downgrading the screen: LoadingPage's
@@ -165,7 +169,7 @@ const AppRoutes: FC = () => (
           <Suspense fallback={<LoadingScreen />}>
             <AppRoutesInner />
           </Suspense>
-        </ErrorBoundary>
+        </RouteErrorBoundary>
         <ToastViewport />
       </NotificationProvider>
     </ErrorProvider>

@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect } from "react";
 import type { ReactNode } from "react";
+import { readStorage, writeStorage } from "@/utils/storage";
 
 interface ThemeContextType {
   isDark: boolean;
@@ -29,7 +30,7 @@ const getInitialTheme = (): "dark" | "light" => {
   const fromData = root.dataset.theme;
   if (fromData === "dark" || fromData === "light") return fromData;
 
-  const saved = localStorage.getItem("theme");
+  const saved = readStorage("theme");
   if (saved === "dark" || saved === "light") return saved;
 
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -45,7 +46,7 @@ export const ThemeProvider = ({ children }: ThemeProviderProps) => {
 
     root.dataset.theme = theme;
     root.classList.toggle("dark", theme === "dark");
-    localStorage.setItem("theme", theme);
+    writeStorage("theme", theme);
 
     // Enable transitions only after the initial hydration frame to prevent flash.
     // rAF alone can be starved on heavy routes (WebGL, chunk hydration), which

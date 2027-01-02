@@ -4,6 +4,7 @@ import type { NavItem, ItemContentProps } from "@/types/sidebar";
 import { useProfile } from "@/context/ProfileContext";
 import { useTheme } from "@/context/ThemeContext";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import { readStorage, writeStorage } from "@/utils/storage";
 
 const ItemContent: FC<ItemContentProps> = ({ item, isCollapsed }) => (
   <div className={`flex items-center ${isCollapsed ? "gap-0" : "gap-3"}`}>
@@ -28,22 +29,13 @@ const Sidebar: FC = () => {
   const { toggleTheme } = useTheme();
   const location = useLocation();
 
-  const [isCollapsed, setIsCollapsed] = useState<boolean>(() => {
-    try {
-      const saved = localStorage.getItem("sidebar-collapsed");
-      return saved ? saved === "true" : false;
-    } catch {
-      return false;
-    }
-  });
+  const [isCollapsed, setIsCollapsed] = useState<boolean>(
+    () => readStorage("sidebar-collapsed") === "true",
+  );
   const [isOpenMobile, setIsOpenMobile] = useState<boolean>(false);
 
   useEffect(() => {
-    try {
-      localStorage.setItem("sidebar-collapsed", String(isCollapsed));
-    } catch {
-      // ignore storage failures (private mode / blocked storage)
-    }
+    writeStorage("sidebar-collapsed", String(isCollapsed));
   }, [isCollapsed]);
 
   // Close mobile sidebar on route change

@@ -32,7 +32,7 @@ const NotFound: FC = () => {
         }
                 `}
       </style>
-      <div className="bg-background-light dark:bg-background-dark min-h-screen flex flex-col lg:flex-row overflow-hidden font-inter">
+      <div className="bg-light-bg dark:bg-dark-bg min-h-screen flex flex-col lg:flex-row overflow-hidden font-inter">
         {/* Left column */}
         <div className="w-full lg:w-1/2 h-[50vh] lg:h-screen relative bg-gradient-to-b from-blue-400 via-blue-300 to-orange-500 flex items-center justify-center p-8 overflow-hidden">
           <div className="absolute inset-0 pointer-events-none">
@@ -59,7 +59,7 @@ const NotFound: FC = () => {
           <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]" />
         </div>
         {/* Right column */}
-        <div className="w-full lg:w-1/2 h-auto lg:h-screen bg-background-light dark:bg-background-dark text-light-text-primary dark:text-dark-text-primary p-8 lg:p-20 flex flex-col justify-center relative">
+        <div className="w-full lg:w-1/2 h-auto lg:h-screen bg-light-bg dark:bg-dark-bg text-light-text dark:text-dark-text p-8 lg:p-20 flex flex-col justify-center relative">
           <div className="absolute top-8 left-8 lg:left-20 flex w-full pr-16 justify-between text-xs lg:text-sm text-light-text-secondary dark:text-dark-text-secondary uppercase tracking-widest font-medium">
             <span>SYSTEM ALERT</span>
             <span className="mr-8 lg:mr-24">CODE 404</span>
@@ -74,7 +74,7 @@ const NotFound: FC = () => {
           <div className="space-y-10 lg:space-y-12">
             <div className="flex gap-6 group">
               <div className="flex-shrink-0 mt-1">
-                <i className="ri-error-warning-line text-3xl lg:text-4xl text-light-text-secondary dark:text-dark-text-secondary group-hover:text-brand-green transition-colors"></i>
+                <i className="ri-error-warning-line text-3xl lg:text-4xl text-light-text-secondary dark:text-dark-text-secondary group-hover:text-haze dark:group-hover:text-periwinkle transition-colors"></i>
               </div>
               <div>
                 <h3 className="text-xl lg:text-2xl font-normal mb-2">
@@ -88,7 +88,7 @@ const NotFound: FC = () => {
             </div>
             <div className="flex gap-6 group">
               <div className="flex-shrink-0 mt-1">
-                <i className="ri-briefcase-line text-3xl lg:text-4xl text-light-text-secondary dark:text-dark-text-secondary group-hover:text-brand-blue transition-colors"></i>
+                <i className="ri-briefcase-line text-3xl lg:text-4xl text-light-text-secondary dark:text-dark-text-secondary group-hover:text-haze dark:group-hover:text-periwinkle transition-colors"></i>
               </div>
               <div>
                 <h3 className="text-xl lg:text-2xl font-normal mb-2">
@@ -97,7 +97,7 @@ const NotFound: FC = () => {
                 <p className="text-light-text dark:text-dark-text-secondary text-sm lg:text-base leading-relaxed max-w-md">
                   <Link
                     to="/work/dashboard"
-                    className="text-brand-blue hover:underline font-medium"
+                    className="text-haze dark:text-periwinkle underline underline-offset-4 font-medium"
                   >
                     Return to the dashboard homepage
                   </Link>{" "}
@@ -116,8 +116,8 @@ const NotFound: FC = () => {
                 <p className="text-light-text dark:text-dark-text-secondary text-sm lg:text-base leading-relaxed max-w-md">
                   If this error persists, please{" "}
                   <a
-                    href="mailto:support@example.com"
-                    className="text-brand-blue hover:underline font-medium"
+                    href="mailto:nevinasv@gmail.com"
+                    className="text-haze dark:text-periwinkle underline underline-offset-4 font-medium"
                   >
                     contact technical support
                   </a>{" "}
