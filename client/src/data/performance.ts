@@ -1,3 +1,6 @@
+// EXAMPLE DATA. Nothing here is measured from this site; the Performance page
+// says so. Replace the wording there if real measurements ever feed this file.
+
 // ============================
 // Lighthouse Scores
 // ============================

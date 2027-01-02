@@ -9,8 +9,8 @@ import { niceTicks, axisMax, barHeightPct } from "./scale";
  * recharts was 93 KB gzipped on the Dashboard route, and both of that route's
  * bar charts are plain vertical bars on a linear integer scale with a grid, two
  * axes and a hover readout. That is the same thing WorkRhythm already draws in
- * flexbox with no dependency. recharts stays on /work/performance, which
- * genuinely needs area charts and multi-series composition.
+ * flexbox with no dependency. /work/performance uses TrendChart, next to
+ * this file.
  *
  * WHAT IT DELIBERATELY DOES NOT DO
  *
