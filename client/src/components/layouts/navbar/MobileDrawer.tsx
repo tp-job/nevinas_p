@@ -83,6 +83,8 @@ const MobileDrawer: FC<MobileDrawerProps> = ({
         role="dialog"
         aria-modal="true"
         aria-hidden={!isMenuOpen}
+        // Off-screen is still focusable; inert takes it out of the Tab order.
+        inert={!isMenuOpen}
         aria-label="Navigation menu"
       >
         {/* Close button */}

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import styles from '@/styles/module/Testimonials.module.css';
 
 /* ─────────────────────────────────────────────
@@ -61,40 +62,33 @@ function pad(n: number): string {
 const Testimonials: React.FC = () => {
   const [current, setCurrent]   = useState<number>(0);
   const [isOut,   setIsOut]     = useState<boolean>(false);
-  const autoRef                 = useRef<ReturnType<typeof setInterval> | null>(null);
+  /** null until the visitor presses the button; reduced motion starts paused. */
+  const [userPaused, setUserPaused] = useState<boolean | null>(null);
+  const [isHeld, setIsHeld]     = useState<boolean>(false);
+  const reducedMotion           = useReducedMotion();
+  const swapRef                 = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  const paused = userPaused ?? Boolean(reducedMotion);
 
   const goTo = useCallback((idx: number) => {
     setIsOut(true);
-    setTimeout(() => {
+    clearTimeout(swapRef.current);
+    swapRef.current = setTimeout(() => {
       setCurrent(((idx % TESTIMONIALS.length) + TESTIMONIALS.length) % TESTIMONIALS.length);
       setIsOut(false);
     }, 380);
   }, []);
 
-  const resetAuto = useCallback(() => {
-    if (autoRef.current) clearInterval(autoRef.current);
-    autoRef.current = setInterval(() => goTo(current + 1), AUTO_INTERVAL_MS);
-  }, [current, goTo]);
+  useEffect(() => () => clearTimeout(swapRef.current), []);
 
-  /* Start/restart auto-play whenever current changes */
+  // One timer per card, so pressing PREV/NEXT or a dot restarts the count.
   useEffect(() => {
-    autoRef.current = setInterval(() => {
-      setCurrent(prev => {
-        setIsOut(true);
-        setTimeout(() => {
-          setCurrent((prev + 1) % TESTIMONIALS.length);
-          setIsOut(false);
-        }, 380);
-        return prev; // will be overwritten in timeout
-      });
-    }, AUTO_INTERVAL_MS);
-    return () => { if (autoRef.current) clearInterval(autoRef.current); };
-  }, []);
+    if (paused || isHeld) return;
+    const timer = setTimeout(() => goTo(current + 1), AUTO_INTERVAL_MS);
+    return () => clearTimeout(timer);
+  }, [current, paused, isHeld, goTo]);
 
-  const handleNav = (dir: -1 | 1) => {
-    goTo(current + dir);
-    resetAuto();
-  };
+  const handleNav = (dir: -1 | 1) => goTo(current + dir);
 
   const t = TESTIMONIALS[current];
 
@@ -158,9 +152,12 @@ const Testimonials: React.FC = () => {
           </button>
         </div>
 
-        {/* Quote body */}
+        {/* Quote body — autoplay waits while the pointer rests on it. Only this
+            narrow column: a full-width hold would stop it almost always. */}
         <div
-          className={`${styles.testiBody}${isOut ? ` ${styles.testiBodyOut}` : ''} text-center`}
+          className={`${styles.testiBody}${isOut ? ` ${styles.testiBodyOut}` : ''} text-center max-w-[700px] mx-auto`}
+          onPointerEnter={(e) => { if (e.pointerType === 'mouse') setIsHeld(true); }}
+          onPointerLeave={() => setIsHeld(false)}
         >
           {/* Open quote */}
           <div className="text-5xl font-light text-haze dark:text-cool leading-none mb-2.5">
@@ -201,19 +198,29 @@ const Testimonials: React.FC = () => {
           <span className="text-[22px] font-medium text-haze dark:text-cool">{t.source}</span>
         </div>
 
-        {/* Dot indicators */}
-        <div className="flex justify-center gap-2 mt-6">
+        {/* Dot indicators — 8px dots inside 24px targets */}
+        <div className="flex justify-center items-center mt-4">
           {TESTIMONIALS.map((_, i) => (
             <button
               key={i}
-              className={`${styles.dotBtn} w-2 h-2 rounded-full ${i === current ? 'bg-light-text dark:bg-dark-text scale-[1.4]' : 'bg-cool-pale dark:bg-haze-deep scale-100'}`}
+              className={`${styles.dotBtn} w-6 h-6 flex items-center justify-center bg-transparent`}
               aria-label={`Go to testimonial ${i + 1}`}
-              onClick={() => {
-                goTo(i);
-                resetAuto();
-              }}
-            />
+              aria-current={i === current}
+              onClick={() => goTo(i)}
+            >
+              <span
+                className={`w-2 h-2 rounded-full transition-all ${i === current ? 'bg-light-text dark:bg-dark-text scale-[1.4]' : 'bg-cool-pale dark:bg-haze-deep'}`}
+              />
+            </button>
           ))}
+          <button
+            type="button"
+            className={`${styles.neuBtn} ml-3 w-8 h-8 flex items-center justify-center text-haze dark:text-cool`}
+            aria-label={paused ? 'Play testimonials' : 'Pause testimonials'}
+            onClick={() => setUserPaused(!paused)}
+          >
+            <i aria-hidden="true" className={paused ? 'ri-play-fill' : 'ri-pause-fill'} />
+          </button>
         </div>
       </div>
 

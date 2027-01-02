@@ -177,6 +177,13 @@ const HorizontalServices: React.FC<HorizontalServicesProps> = ({
     if (!container) return;
 
     const onKey = (e: KeyboardEvent) => {
+      // A hidden slide is marked inert by HomePage; its rectangle still reads as
+      // in view, so the rectangle check below cannot tell on its own.
+      if (container.closest('[inert]')) return;
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      // Arrow keys belong to a form field while someone is typing in it.
+      if (e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+
       // Only handle when section is in view
       const { top, bottom } = container.getBoundingClientRect();
       if (top > window.innerHeight || bottom < 0) return;

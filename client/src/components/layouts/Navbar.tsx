@@ -282,12 +282,6 @@ const Navbar: FC<NavbarProps> = ({
                   src={DataSong[songIndex].song}
                   preload="none"
                   onEnded={nextSong}
-                  onLoadedData={() => {
-                    if (isPlaying) {
-                      try { audioRef.current?.play(); }
-                      catch { /* autoplay blocked */ }
-                    }
-                  }}
                   onPlay={() => setIsPlaying(true)}
                   onPause={() => setIsPlaying(false)}
                 />
