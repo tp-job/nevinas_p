@@ -583,7 +583,7 @@ export default function LoadingScreen({ onComplete }: { onComplete?: () => void 
 
         </motion.div>
 
-        {/* ── Complete prompt ─────────────────────────────────── */}
+        {/* ── Complete notice ─────────────────────────────────── */}
         <AnimatePresence>
           {done && (
             <motion.div
@@ -598,13 +598,13 @@ export default function LoadingScreen({ onComplete }: { onComplete?: () => void 
                           letterSpacing:"0.08em",
                           color:`rgba(135,140,180,0.40)`,
                           animation:"na-blink 2s ease-in-out infinite" }}>
-                キーを押してください
+                もうすぐ完了します
               </p>
               <p style={{ margin:0, fontFamily:EN, fontSize:"0.65rem", fontWeight:400,
                           letterSpacing:"0.22em", textTransform:"uppercase",
                           color:`rgba(135,140,180,0.25)`,
                           animation:"na-blink 2s ease-in-out infinite 0.15s" }}>
-                Press any key to continue
+                Almost ready
               </p>
             </motion.div>
           )}

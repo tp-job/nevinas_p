@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
 
 /* FooterLink and FOOTER_LINK_COLUMNS were removed with the link columns.
    Nothing became unreachable: GitHub, Instagram, X and the resume are all in
@@ -107,23 +108,18 @@ const FaqNewsFooter: React.FC = () => {
       </div>
 
       {/* LATEST NEWS */}
-      <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.35fr_1fr_1fr] border-b border-midnight/10 dark:border-periwinkle/10">
+      <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr_1fr] border-b border-midnight/10 dark:border-periwinkle/10">
         <div className="p-6 md:p-8 border-b lg:border-b-0 lg:border-r border-midnight/10 dark:border-periwinkle/10 flex flex-col justify-between">
           <div className="font-sans text-3xl sm:text-4xl font-medium tracking-tight uppercase leading-none">
             Latest<br/>News<sup className="text-[0.28em] font-normal text-light-text-muted dark:text-dark-text-muted tracking-[0.06em] ml-1">NEW</sup>
           </div>
-          <button className="w-8 h-8 rounded-full border-[1.5px] border-light-border dark:border-dark-border flex items-center justify-center text-sm hover:bg-matte-royal hover:border-matte-royal hover:text-dark-text-primary transition-colors mt-4">
+          <Link to="/work/repository" aria-label="See all projects" className="w-8 h-8 rounded-full border-[1.5px] border-light-border dark:border-dark-border flex items-center justify-center text-sm hover:bg-matte-royal hover:border-matte-royal hover:text-dark-text-primary transition-colors mt-4">
             →
-          </button>
+          </Link>
         </div>
         
-        <div className="hidden lg:flex flex-col items-center justify-center gap-2 border-r border-midnight/10 dark:border-periwinkle/10">
-          <button className="w-6 h-6 rounded-full border border-light-border dark:border-dark-border flex items-center justify-center text-[0.65rem] text-light-text-secondary dark:text-dark-text-secondary hover:bg-light-text dark:hover:bg-dark-text hover:text-dark-text-primary dark:hover:text-midnight transition-colors">‹</button>
-          <button className="w-6 h-6 rounded-full border border-light-border dark:border-dark-border flex items-center justify-center text-[0.65rem] text-light-text-secondary dark:text-dark-text-secondary hover:bg-light-text dark:hover:bg-dark-text hover:text-dark-text-primary dark:hover:text-midnight transition-colors">›</button>
-        </div>
-
         {/* News Card 1 */}
-        <div className="p-5 md:p-6 border-b lg:border-b-0 lg:border-r border-midnight/10 dark:border-periwinkle/10 flex flex-col gap-2 hover:bg-light-surface-2 transition-colors cursor-pointer group">
+        <div className="p-5 md:p-6 border-b lg:border-b-0 lg:border-r border-midnight/10 dark:border-periwinkle/10 flex flex-col gap-2 hover:bg-light-surface-2 transition-colors group">
           <div className="w-full h-16 rounded-md overflow-hidden relative shrink-0 bg-gradient-to-br from-light-bg to-matte-midnight dark:from-dark-bg dark:to-midnight-deep">
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_60%_40%,theme(--color-matte-azure/.6),transparent_65%),radial-gradient(ellipse_at_20%_70%,theme(--color-velvet-orchid/.4),transparent_60%)]" />
             <div className="absolute top-1 left-1.5 font-sans text-[11px] tracking-[0.1em] uppercase text-dark-text-primary/50 bg-charcoal/30 px-1.5 py-0.5 rounded-sm">PROJECT · LMS</div>
@@ -137,7 +133,7 @@ const FaqNewsFooter: React.FC = () => {
         </div>
 
         {/* News Card 2 */}
-        <div className="p-5 md:p-6 flex flex-col gap-2 hover:bg-light-surface-2 transition-colors cursor-pointer group">
+        <div className="p-5 md:p-6 flex flex-col gap-2 hover:bg-light-surface-2 transition-colors group">
           <div className="w-full h-16 rounded-md overflow-hidden relative shrink-0 bg-gradient-to-br from-light-bg to-matte-midnight dark:from-dark-bg dark:to-midnight-deep">
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_40%_50%,theme(--color-velvet-flamingo/.35),transparent_60%),radial-gradient(ellipse_at_80%_30%,theme(--color-matte-royal/.5),transparent_55%)]" />
             <div className="absolute top-1 left-1.5 font-sans text-[11px] tracking-[0.1em] uppercase text-dark-text-primary/50 bg-charcoal/30 px-1.5 py-0.5 rounded-sm">PROJECT · 3D</div>
