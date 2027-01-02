@@ -1,6 +1,5 @@
 import { useState, type FC } from "react";
 import { Link } from "react-router-dom";
-import { githubApi, ApiError, type GitHubRepo } from "@/utils/api";
 import { getLangColor } from "@/utils/constants";
 import { formatRelativeTime } from "@/utils/date";
 import Breadcrumb from "@/components/docs/Breadcrumb";
@@ -16,16 +15,12 @@ import { cardCls, proseCls } from "@/components/docs/constants";
 import { architecture } from "@/data/docData";
 import PageHeader from "@/components/common/PageHeader";
 import { useRepos } from "@/context/RepoContext";
+import { useRepoReadme } from "@/hooks/useRepoReadme";
 
 /* ==================== Docs Page ==================== */
 const Docs: FC = () => {
   const [selectedRepo, setSelectedRepo] = useState<string | null>(null);
-  const [selectedRepoData, setSelectedRepoData] = useState<GitHubRepo | null>(
-    null,
-  );
-  const [readmeContent, setReadmeContent] = useState<string | null>(null);
-  const [readmeLoading, setReadmeLoading] = useState(false);
-  const [readmeError, setReadmeError] = useState<string | null>(null);
+  const readme = useRepoReadme(selectedRepo);
 
   // Repo index filters — Phase 5's "filterable" requirement. Name search
   // covers the case that matters most ("I know roughly what it's called");
@@ -38,36 +33,7 @@ const Docs: FC = () => {
   // Shared across the /work section, see context/RepoContext.
   const { repos, loading: reposLoading } = useRepos();
 
-  const handleRepoClick = async (name: string) => {
-    const repoData = repos.find((r) => r.name === name) || null;
-    setSelectedRepo(name);
-    setSelectedRepoData(repoData);
-    setReadmeContent(null);
-    setReadmeError(null);
-    setReadmeLoading(true);
-    try {
-      const readme = await githubApi.getRepoReadme(name);
-      setReadmeContent(readme.content);
-    } catch (err) {
-      // Prefer what the server actually said ("README not found for this
-      // repository", "Request timed out after 8000ms") over a catch-all — the
-      // API layer now carries it through instead of discarding the body.
-      setReadmeError(
-        err instanceof ApiError
-          ? err.message
-          : "README not found or failed to load",
-      );
-    } finally {
-      setReadmeLoading(false);
-    }
-  };
-
-  const clearSelectedRepo = () => {
-    setSelectedRepo(null);
-    setSelectedRepoData(null);
-    setReadmeContent(null);
-    setReadmeError(null);
-  };
+  const selectedRepoData = repos.find((r) => r.name === selectedRepo) ?? null;
 
   const repoCardData = repos.map((repo) => ({
     name: repo.name,
@@ -322,7 +288,7 @@ const Docs: FC = () => {
                     <li key={repo.name}>
                       <button
                         type="button"
-                        onClick={() => handleRepoClick(repo.name)}
+                        onClick={() => setSelectedRepo(repo.name)}
                         aria-label={`Read the README for ${repo.name}`}
                         className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors
                                      hover:bg-light-surface/60 dark:hover:bg-dark-surface/40
@@ -366,10 +332,10 @@ const Docs: FC = () => {
             <RepoDetailPanel
               selectedRepo={selectedRepo}
               selectedRepoData={selectedRepoData}
-              readmeContent={readmeContent}
-              readmeLoading={readmeLoading}
-              readmeError={readmeError}
-              onBack={clearSelectedRepo}
+              readmeContent={readme.content}
+              readmeLoading={readme.loading}
+              readmeError={readme.error}
+              onBack={() => setSelectedRepo(null)}
             />
           )}
         </div>
